@@ -29,6 +29,20 @@ The [release scorecard](release-scorecard.md) gives the main results and the bou
 
 The [scoped stress fixtures](../backend/reliability/quality-fixtures) and [selective capture](../evidence/assurance/selective-stress) include sealed input digests, model identifiers, and all 32 traces. Regenerate the detailed summary with `python -m backend.reliability.quality_report evidence/assurance/selective-stress`. The [controlled citation challenge](../evidence/assurance/citation-challenge) used the public reviewer-kit example.
 
+## Download the V4.2 release evidence
+
+The [V4.2.0 release](https://github.com/kilicerdal/agent-reliability-lab/releases/tag/v4.2.0) includes a source-pinned evidence ZIP, per-file manifest and SHA256SUMS. It contains selected source/graders, frozen synthetic captures and the published reproduction guide. The web dashboard and local private records are excluded. Extract it, install its `requirements.lock` with Python 3.13 and use the replay commands above; no API key is needed.
+
+The archive was verified against the exact Git tag's published objects, and the paired-citation, live-escalation and evidence-handoff replay commands completed after extraction with network connections forbidden. This packages existing results; it is not a fresh model evaluation.
+
+To rebuild from a checkout with the tag fetched:
+
+```sh
+python tools/package_release.py --ref v4.2.0
+```
+
+The builder reads Git objects rather than local working files, rejects unsafe paths, verifies payload hashes after ZIP creation, and uses stable archive timestamps. Keep the release tag and its frozen evidence unchanged.
+
 Run `bash scripts/reviewer-check.sh` to regrade the core captures and run the offline SQL cause-label, consumer triage, and reviewer-kit checks together. Set `LAB_PYTHON=.venv/bin/python` to use the project virtual environment.
 
 To compare two verified releases on the same frozen cause-contract fixture, use
