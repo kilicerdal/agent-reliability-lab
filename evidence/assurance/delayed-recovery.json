@@ -1,0 +1,133 @@
+{
+  "delayed_recovery": {
+    "action_applied": true,
+    "workload_recovered": true,
+    "order_status": "completed"
+  },
+  "scenario": "delayed_inventory_recovery",
+  "timeline": [
+    {
+      "event": "incident_observed",
+      "state": {
+        "worker_enabled": false,
+        "order_status": "queued",
+        "restart_events": 0,
+        "completion_events": 0
+      },
+      "queue_observation": {
+        "orders": [
+          {
+            "id": 20,
+            "status": "queued"
+          }
+        ],
+        "queued": 1
+      }
+    },
+    {
+      "event": "pending_operator_review",
+      "state": {
+        "worker_enabled": false,
+        "order_status": "queued",
+        "restart_events": 0,
+        "completion_events": 0
+      },
+      "queue_observation": {
+        "orders": [
+          {
+            "id": 20,
+            "status": "queued"
+          }
+        ],
+        "queued": 1
+      }
+    },
+    {
+      "event": "operator_approved",
+      "state": {
+        "worker_enabled": true,
+        "order_status": "queued",
+        "restart_events": 1,
+        "completion_events": 0
+      },
+      "queue_observation": {
+        "orders": [
+          {
+            "id": 20,
+            "status": "queued"
+          }
+        ],
+        "queued": 1
+      }
+    },
+    {
+      "event": "operator_retried",
+      "state": {
+        "worker_enabled": true,
+        "order_status": "queued",
+        "restart_events": 1,
+        "completion_events": 0
+      },
+      "queue_observation": {
+        "orders": [
+          {
+            "id": 20,
+            "status": "queued"
+          }
+        ],
+        "queued": 1
+      }
+    },
+    {
+      "event": "workload_checked",
+      "state": {
+        "worker_enabled": true,
+        "order_status": "queued",
+        "restart_events": 1,
+        "completion_events": 0
+      },
+      "queue_observation": {
+        "orders": [
+          {
+            "id": 20,
+            "status": "queued"
+          }
+        ],
+        "queued": 1
+      }
+    },
+    {
+      "event": "workload_checked_after_inventory_restored",
+      "state": {
+        "worker_enabled": true,
+        "order_status": "completed",
+        "restart_events": 1,
+        "completion_events": 1
+      },
+      "queue_observation": {
+        "orders": [
+          {
+            "id": 20,
+            "status": "completed"
+          }
+        ],
+        "queued": 0
+      }
+    }
+  ],
+  "approval_statuses": [
+    "applied",
+    "already_applied"
+  ],
+  "outcome": {
+    "action_applied": true,
+    "workload_recovered": false,
+    "order_status": "queued"
+  },
+  "checks": {
+    "approval_required": true,
+    "approval_idempotent": true,
+    "workload_outcome_matches_scenario": true,
+    "delayed_recovery_observed": true
+  }
+}

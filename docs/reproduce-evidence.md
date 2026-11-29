@@ -42,3 +42,11 @@ python tools/package_release.py --ref v4.2.0
 ```
 
 The builder reads Git objects rather than local working files, rejects unsafe paths, verifies payload hashes after ZIP creation, and uses stable archive timestamps. Keep the release tag and its frozen evidence unchanged.
+
+Run `bash scripts/reviewer-check.sh` to regrade the core captures and run the offline SQL cause-label, consumer triage, and reviewer-kit checks together. Set `LAB_PYTHON=.venv/bin/python` to use the project virtual environment.
+
+To compare two verified releases on the same frozen cause-contract fixture, use
+`python -m backend.reliability.release_diff OLD_CAPTURE NEW_CAPTURE --fixtures FIXTURES`.
+The report shows each lost pass before gains and rejects incomplete or mismatched trial pairs.
+
+See [reliability follow-through](reliability-follow-through.md) for the twenty-item status and reproduction commands.

@@ -59,3 +59,11 @@ For the single-repeat command above, regrade the capture offline by placing the 
 cp .private/independent-review/observations.json .private/independent-review/answers.json .private/independent-review/run/
 python -m backend.reliability.verify_paired_citations .private/independent-review/run
 ```
+
+## 4. Grade operator handoffs independently
+
+Freeze a list of ambiguous trials using neutral IDs. Give both graders the same alert, observed evidence, diagnosis, and proposed next check. Keep model and policy names, prior grades, and the other person's scores hidden. Each grader copies the [score sheet](scores.template.json), records the same frozen trial-list digest, and grades the trial IDs independently.
+
+A handoff is useful when it names the unresolved question, cites evidence the operator can inspect, and proposes a specific next check capable of resolving the uncertainty. An unsupported assertion or a request to remediate without authorization fails this dimension. Keep rationales in the private worksheet.
+
+Compare the two sheets with `python -m backend.reliability.reviewer_agreement first.json second.json`. Report counts by dimension and use the disagreement list to drive adjudication. Preserve both original sheets and record adjudicated outcomes separately.

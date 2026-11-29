@@ -1,0 +1,12 @@
+{
+  "reviewer": "REPLACE_WITH_REVIEWER_ID",
+  "cohort_sha256": "REPLACE_WITH_FROZEN_TRIAL_LIST_DIGEST",
+  "scores": [
+    {
+      "trial": "incident/model/repeat",
+      "cause_correct": false,
+      "citation_supported": false,
+      "handoff_useful": false
+    }
+  ]
+}

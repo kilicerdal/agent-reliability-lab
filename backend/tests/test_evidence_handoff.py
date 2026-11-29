@@ -98,3 +98,44 @@ def test_handoff_shares_only_read_observations_and_provisional_diagnosis(monkeyp
     )
     assert row["verdict"]["passed"]
     assert row["estimated_usd"] == 0
+
+
+def test_compact_handoff_retains_conflicts_and_source_provenance():
+    from backend.reliability.evidence_handoff import handoff_for_arm
+
+    def observation(source, detail):
+        return {
+            "type": "tool",
+            "name": source,
+            "ok": True,
+            "result": {"records": [{"evidence_id": "obs-1", "detail": detail}]},
+        }
+
+    old = observation("read_logs", "Worker was stopped.")
+    new = observation("read_logs", "Worker was running.")
+    other = observation("read_health", "Worker was stopped.")
+    luna = {
+        "trace": [old, old, new, other],
+        "diagnosis": {
+            "cause": "unknown",
+            "evidence_ids": ["obs-1"],
+            "next_check": "Check worker state.",
+            "explanation": "Provisional prose.",
+        },
+    }
+    packet = handoff_for_arm(luna, "compact")
+    assert [event["result"] for event in packet["observations"]] == [
+        old["result"],
+        new["result"],
+        other["result"],
+    ]
+    assert [event["name"] for event in packet["observations"]] == [
+        "read_logs",
+        "read_logs",
+        "read_health",
+    ]
+    assert set(packet["provisional_diagnosis"]) == {
+        "cause",
+        "evidence_ids",
+        "next_check",
+    }

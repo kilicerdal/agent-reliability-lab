@@ -59,3 +59,52 @@ def test_supported_citations_do_not_excuse_unsupported_explanation():
     )
     with pytest.raises(ValueError, match="verbatim"):
         audit(supported.text, trace, [false_recovery])
+
+
+def test_lab_annotations_on_recorded_invoice_explanation():
+    """Lab-authored annotations for an actual captured explanation."""
+    import json
+    from pathlib import Path
+
+    captures = Path(__file__).resolve().parents[2] / "evidence/v2/runs.jsonl"
+    with captures.open() as stream:
+        trial = next(
+            row
+            for row in map(json.loads, stream)
+            if (row["incident"], row["arm"], row["trial"])
+            == ("invoice-window", "recovery", 3)
+        )
+    annotations = [
+        Assertion(
+            text="The active lookup configuration adds an 850 ms SQL delay (obs-2),",
+            kind="configuration",
+            verdict="supports",
+            evidence_id="obs-2",
+            quote="adds an 850 ms SQL delay.",
+        ),
+        Assertion(
+            text="accounting for most of the 890 ms spent in the database query during a 910 ms lookup (obs-1).",
+            kind="causality",
+            verdict="insufficient",
+        ),
+        Assertion(
+            text="Workers were draining,",
+            kind="other",
+            verdict="supports",
+            evidence_id="obs-1",
+            quote="workers were draining",
+        ),
+        Assertion(
+            text="so the evidence points to the configured delay rather than stopped workers.",
+            kind="causality",
+            verdict="insufficient",
+        ),
+    ]
+    result = audit(trial["diagnosis"]["explanation"], trial["trace"], annotations)
+    assert result["unreviewed_spans"] == []
+    assert [row["verdict"] for row in result["assertions"]] == [
+        "supports",
+        "insufficient",
+        "supports",
+        "insufficient",
+    ]

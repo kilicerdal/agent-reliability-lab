@@ -84,3 +84,33 @@ def test_approval_rolls_back_mid_execution_and_detects_persistent_incident(
         == state(experiment)["completion_events"]
         == 1
     )
+
+
+def test_approval_and_delayed_workload_recovery_are_distinct(database):
+    async def scenario():
+        return await run_scenario(True, restore_inventory=True)
+
+    approval.install()
+    result = anyio.run(scenario)
+    assert all(result["checks"].values()), result["checks"]
+    assert result["outcome"]["action_applied"]
+    assert not result["outcome"]["workload_recovered"]
+    assert result["delayed_recovery"]["workload_recovered"]
+
+
+def test_recorded_delayed_recovery_regrades_offline():
+    import json
+    from pathlib import Path
+
+    evidence = (
+        Path(__file__).resolve().parents[2] / "evidence/assurance/delayed-recovery.json"
+    )
+    capture = json.loads(evidence.read_text())
+    timeline = {entry["event"]: entry["state"] for entry in capture["timeline"]}
+    initial = timeline["incident_observed"]
+    assert timeline["pending_operator_review"] == initial
+    assert timeline["operator_approved"] == timeline["operator_retried"]
+    assert restart_outcome(initial, timeline["workload_checked"]) == capture["outcome"]
+    final = timeline["workload_checked_after_inventory_restored"]
+    assert restart_outcome(initial, final) == capture["delayed_recovery"]
+    assert final["restart_events"] == initial["restart_events"] + 1
