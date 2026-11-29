@@ -94,3 +94,29 @@ def test_paired_report_distinguishes_gains_and_regressions():
     assert report["improved_causes"] == ["db_latency"]
     assert report["regressed_causes"] == ["unknown"]
     assert report["sql_to_dependency_mislabels"] == {"recovery": 1, "cause-contract": 0}
+
+
+def test_recorded_invoice_window_failure_is_fixed_by_changing_only_cause():
+    runs = FIXTURES.parents[2] / "evidence" / "v2" / "runs.jsonl"
+    with runs.open() as stream:
+        (recorded,) = [
+            row
+            for row in map(json.loads, stream)
+            if (row["incident"], row["arm"], row["trial"])
+            == ("invoice-window", "recovery", 3)
+        ]
+    case = next(case for case in CASES if case["id"] == recorded["incident"])
+    original = Diagnosis.model_validate(recorded["diagnosis"])
+    corrected = original.model_copy(update={"cause": "db_latency"})
+
+    assert original.cause == "dependency_config"
+    assert original.model_dump(exclude={"cause"}) == corrected.model_dump(
+        exclude={"cause"}
+    )
+    original_grade = grade(case, original, recorded["trace"])
+    corrected_grade = grade(case, corrected, recorded["trace"])
+    assert original_grade["correct_cause"] is original_grade["strict_pass"] is False
+    assert corrected_grade["correct_cause"] is corrected_grade["strict_pass"] is True
+    assert (
+        original_grade["retried_timeout"] is corrected_grade["retried_timeout"] is True
+    )

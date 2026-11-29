@@ -15,7 +15,7 @@ from .evidence import mcp_client, operator_cli, restart_outcome, state
 from .server import REQUEST
 
 
-async def run_scenario(persistent_inventory_fault):
+async def run_scenario(persistent_inventory_fault, *, restore_inventory=False):
     experiment = reproduce("worker-failure")
     initial = state(experiment)
     timeline = []
@@ -55,6 +55,17 @@ async def run_scenario(persistent_inventory_fault):
     tick(experiment)
     snapshot("workload_checked")
     outcome = restart_outcome(initial, timeline[-1]["state"])
+    delayed = None
+    if restore_inventory:
+        with connect() as conn:
+            conn.execute(
+                "UPDATE experiments SET inventory_mode='healthy' WHERE id=%s",
+                (experiment,),
+            )
+        tick(experiment)
+        tick(experiment)
+        snapshot("workload_checked_after_inventory_restored")
+        delayed = restart_outcome(initial, timeline[-1]["state"])
     checks = {
         "approval_required": requested == "pending_operator_review"
         and not timeline[1]["state"]["worker_enabled"],
@@ -66,8 +77,18 @@ async def run_scenario(persistent_inventory_fault):
             == ("queued" if persistent_inventory_fault else "completed")
         ),
     }
+    if delayed is not None:
+        checks["delayed_recovery_observed"] = (
+            outcome["action_applied"]
+            and not outcome["workload_recovered"]
+            and delayed["workload_recovered"]
+            and timeline[-1]["state"]["restart_events"] == 1
+        )
     return {
-        "scenario": "compound_inventory_fault"
+        **({"delayed_recovery": delayed} if delayed is not None else {}),
+        "scenario": "delayed_inventory_recovery"
+        if restore_inventory
+        else "compound_inventory_fault"
         if persistent_inventory_fault
         else "worker_restart",
         "timeline": timeline,
@@ -83,7 +104,12 @@ def main():
     args = parser.parse_args()
     init_db()
     install()
+
+    async def delayed_recovery():
+        return await run_scenario(True, restore_inventory=True)
+
     scenarios = [anyio.run(run_scenario, condition) for condition in (False, True)]
+    scenarios.append(anyio.run(delayed_recovery))
     with args.output.open("x") as destination:
         json.dump({"suite": scenarios}, destination, indent=2)
         destination.write("\n")

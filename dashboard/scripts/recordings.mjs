@@ -92,7 +92,12 @@ for (const arm of arms) {
 const failures = trials.filter((trial) => !trial.strict_pass);
 if (
   !failures.some(
-    (trial) => trial.incident === "invoice-window" && trial.arm === "recovery",
+    (trial) =>
+      trial.incident === "invoice-window" &&
+      trial.arm === "recovery" &&
+      trial.trial === 3 &&
+      trial.diagnosis?.cause === "dependency_config" &&
+      trial.expected === "db_latency",
   ) ||
   !runs.some((run) => run.scenario === "worker-failure")
 ) {

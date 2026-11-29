@@ -602,3 +602,7 @@
     padding-inline: 0.2rem;
   }
 }
+
+.sqlReplay td code {
+  overflow-wrap: anywhere;
+}

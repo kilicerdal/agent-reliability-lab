@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import styles from "./showcase.module.css";
+import SqlReplay from "./sql-replay";
 import HandoffComparison, { type HandoffEvidence } from "./handoff-comparison";
 import LiveEscalation, { type EscalationEvidence } from "./live-escalation";
 import PairedCitations, { type PairedEvidence } from "./paired-citations";
@@ -408,6 +409,9 @@ export default function Showcase({
         trial.incident === "invoice-window" && trial.arm === "recovery",
     )!;
   const failedTrial = failureKey(failure);
+  const sqlTrial = failures.find(
+    (trial) => failureKey(trial) === "invoice-window/recovery/3",
+  );
   const selectedFailureTitle =
     failure.incident === "invoice-window" &&
     failure.diagnosis?.cause === "dependency_config"
@@ -669,6 +673,13 @@ export default function Showcase({
               <span className={styles.failure}>Failed grading</span>
             </div>
             <h3>{selectedFailureTitle}</h3>
+            {failedTrial === "invoice-window/recovery/3" && (
+              <p>
+                <a href="#sql-routing-replay">
+                  Replay how the cause changes routing
+                </a>
+              </p>
+            )}
             <p className={styles.trialLink}>
               <a href={trialHref(failedTrial)}>Link to this trial</a>
             </p>
@@ -699,6 +710,12 @@ export default function Showcase({
             />
           </div>
         </section>
+        {sqlTrial?.diagnosis && (
+          <SqlReplay
+            diagnosis={sqlTrial.diagnosis}
+            expected={sqlTrial.expected}
+          />
+        )}
         <BlindComparison blind={blind} />
         <ModelComparison comparison={recoveryComparison} />
         <PairedCitations

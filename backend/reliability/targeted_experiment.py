@@ -25,15 +25,23 @@ INSTRUCTIONS = (
 ) + CITATION_INSTRUCTIONS
 
 
-def run(client, cases, answers, log):
+def run(client, cases, answers, log, *, expanded=False):
     for model, case, policy in product(RATES, cases, ("stop", "targeted", "broad")):
         dispatch = incident_dispatch(case)
         workload = case.tools["read_logs"][0]
         initial = SupportedDiagnosis(
             cause="unknown",
-            explanation="The effective worker setting has not been established.",
+            explanation=(
+                "The initial workload observation alone does not establish the cause."
+                if expanded
+                else "The effective worker setting has not been established."
+            ),
             evidence_ids=[workload.evidence_id],
-            alternative="The parcel worker could be stopped.",
+            alternative=(
+                "Multiple mechanisms could explain the initial observation."
+                if expanded
+                else "The parcel worker could be stopped."
+            ),
             next_check="Read the effective deployment settings.",
             claims=[
                 ClaimCitation(
@@ -138,16 +146,24 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument(
+        "--fixtures",
+        type=Path,
+        help="Use all incidents in this observations/answers directory",
+    )
     args = parser.parse_args()
-    fixtures = Path(__file__).with_name("quality-fixtures")
+    fixtures = args.fixtures or Path(__file__).with_name("quality-fixtures")
     cases, answers, manifest = load_suite(
         fixtures / "observations.json", fixtures / "answers.json"
     )
-    cases = [
-        case
-        for case in cases
-        if case.id in {"counterfactual-confirmed", "counterfactual-unresolved"}
-    ]
+    if args.fixtures is None:
+        cases = [
+            case
+            for case in cases
+            if case.id in {"counterfactual-confirmed", "counterfactual-unresolved"}
+        ]
+    if any(not case.tools.get("read_logs") for case in cases):
+        parser.error("Every targeted-read incident needs an initial log observation")
     incidents = [case.id for case in cases]
     if args.replay:
         captured = json.loads((args.output / "manifest.json").read_text())
@@ -178,7 +194,13 @@ def main():
     )
     load_dotenv(args.env_file)
     with (args.output / "runs.jsonl").open("x") as log:
-        run(OpenAI(max_retries=0, timeout=10), cases, answers, log)
+        run(
+            OpenAI(max_retries=0, timeout=10),
+            cases,
+            answers,
+            log,
+            expanded=args.fixtures is not None,
+        )
 
 
 if __name__ == "__main__":

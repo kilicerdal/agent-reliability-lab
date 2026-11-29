@@ -46,6 +46,36 @@ test("V1 investigation, V2 failure, and V3 replay use static evidence", async ({
   await page.getByText("Inspect V2 failure trace").click();
   await expect(evaluation.getByText("timeout", { exact: true })).toBeVisible();
 
+  await evaluation
+    .getByRole("link", { name: "Replay how the cause changes routing" })
+    .click();
+  await expect(page).toHaveURL(/#sql-routing-replay$/);
+  const sqlReplay = page.getByRole("table", {
+    name: "SQL replay action-readiness scorecard",
+  });
+  await expect(
+    sqlReplay.getByRole("row", { name: /Cause accuracy/ }).getByRole("cell"),
+  ).toHaveText(["Incorrect", "Correct"]);
+  await expect(
+    sqlReplay
+      .getByRole("row", { name: /Citation support for stated cause/ })
+      .getByRole("cell"),
+  ).toHaveText(["Unsupported", "Supported"]);
+  await expect(
+    sqlReplay.getByRole("row", { name: /Simulated route/ }).getByRole("cell"),
+  ).toHaveText(["Dependency triage", "Database triage"]);
+  await expect(
+    sqlReplay
+      .getByRole("row", { name: /Remediation permission/ })
+      .getByRole("cell"),
+  ).toHaveText(["No approval recorded", "No approval recorded"]);
+  await page
+    .getByRole("link", { name: "Inspect the recorded trial and tool trace" })
+    .click();
+  await expect(page.getByLabel("Failed trial")).toHaveValue(
+    "invoice-window/recovery/3",
+  );
+
   const matrix = evaluation.getByRole("table", {
     name: "Correct, grounded diagnoses per prompt",
   });

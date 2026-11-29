@@ -28,3 +28,11 @@ python -m backend.reliability.verify_paired_citations evidence/assurance/citatio
 The [release scorecard](release-scorecard.md) gives the main results and the boundaries of the evidence. Public replay is static. The recorded results come from lab-authored synthetic incidents, with an independently authored cohort still pending.
 
 The [scoped stress fixtures](../backend/reliability/quality-fixtures) and [selective capture](../evidence/assurance/selective-stress) include sealed input digests, model identifiers, and all 32 traces. Regenerate the detailed summary with `python -m backend.reliability.quality_report evidence/assurance/selective-stress`. The [controlled citation challenge](../evidence/assurance/citation-challenge) used the public reviewer-kit example.
+
+Run `bash scripts/reviewer-check.sh` to regrade the core captures and run the offline SQL cause-label, consumer triage, and reviewer-kit checks together. Set `LAB_PYTHON=.venv/bin/python` to use the project virtual environment.
+
+To compare two verified releases on the same frozen cause-contract fixture, use
+`python -m backend.reliability.release_diff OLD_CAPTURE NEW_CAPTURE --fixtures FIXTURES`.
+The report shows each lost pass before gains and rejects incomplete or mismatched trial pairs.
+
+See [reliability follow-through](reliability-follow-through.md) for the twenty-item status and reproduction commands.

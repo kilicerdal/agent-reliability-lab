@@ -41,13 +41,45 @@ def build_handoff(luna):
     return {"provisional_diagnosis": luna["diagnosis"], "observations": observations}
 
 
-def summarize(baseline, new, answers, policy):
+def handoff_for_arm(luna, arm):
+    if arm == "restart":
+        return None
+    packet = build_handoff(luna)
+    if arm == "handoff":
+        return packet
+    # Keep conflicting versions and source provenance. Remove exact re-reads only.
+    seen = set()
+    compact = []
+    for event in packet["observations"]:
+        fresh = []
+        for record in event["result"]["records"]:
+            key = (event["name"], json.dumps(record, sort_keys=True))
+            if key not in seen:
+                seen.add(key)
+                fresh.append(record)
+        if fresh:
+            compact.append({**event, "result": {"records": fresh}})
+    diagnosis = packet["provisional_diagnosis"]
+    return {
+        "provisional_diagnosis": (
+            {key: diagnosis[key] for key in ("cause", "evidence_ids", "next_check")}
+            if diagnosis
+            else None
+        ),
+        "observations": compact,
+    }
+
+
+def summarize(baseline, new, answers, policy, *, include_compact=False):
     candidates = {row["incident"]: row for row in new}
     escalations = {row["incident"] for row in baseline if row["fallback"] is not None}
     if set(candidates) != escalations or len(candidates) != len(new):
         raise ValueError("Handoff capture does not match the baseline escalation set")
     summaries = {}
-    for arm in ("restart", "handoff"):
+    arms = (
+        ("restart", "handoff", "compact") if include_compact else ("restart", "handoff")
+    )
+    for arm in arms:
         totals = []
         fresh_reads = 0
         execution_errors = 0
@@ -68,10 +100,8 @@ def summarize(baseline, new, answers, policy):
                     != fresh["verdict"]
                 ):
                     raise ValueError(f"Invalid diagnosis grade for {incident}/{arm}")
-                expected = (
-                    build_handoff(original["luna"])["observations"]
-                    if arm == "handoff"
-                    else []
+                expected = (handoff_for_arm(original["luna"], arm) or {}).get(
+                    "observations", []
                 )
                 inherited = [
                     event for event in fresh["trace"] if event.get("phase") == "handoff"
@@ -111,6 +141,17 @@ def summarize(baseline, new, answers, policy):
             "execution_errors": execution_errors,
             "trials": totals,
         }
+        if include_compact:
+            summaries[arm]["fresh_input_tokens"] = sum(
+                event.get("input_tokens", 0)
+                for row in new
+                for event in row[arm]["trace"]
+            )
+            summaries[arm]["fresh_output_tokens"] = sum(
+                event.get("output_tokens", 0)
+                for row in new
+                for event in row[arm]["trace"]
+            )
     sol = baseline_report(baseline, answers, policy)
     sol_summary = sol["policies"]["sol"]
     handoff = summaries["handoff"]
@@ -142,6 +183,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--env-file", type=Path)
     parser.add_argument("--replay", action="store_true")
+    parser.add_argument("--include-compact", action="store_true")
     args = parser.parse_args()
     cases, answers, suite = load_suite(
         FIXTURES / "observations.json", FIXTURES / "answers.json"
@@ -155,6 +197,7 @@ def main():
         "policy_sha256": sha256(policy_path.read_bytes()).hexdigest(),
         "suite": suite,
         "workers": 4,
+        "include_compact": args.include_compact,
     }
     selected = [row for row in baseline if row["fallback"] is not None]
     if args.replay:
@@ -171,7 +214,18 @@ def main():
             json.loads(line)
             for line in (args.output / "runs.jsonl").read_text().splitlines()
         ]
-        print(json.dumps(summarize(baseline, rows, answers, policy), indent=2))
+        print(
+            json.dumps(
+                summarize(
+                    baseline,
+                    rows,
+                    answers,
+                    policy,
+                    include_compact=frozen.get("include_compact", False),
+                ),
+                indent=2,
+            )
+        )
         return
     if not args.env_file:
         parser.error("A live comparison requires --env-file")
@@ -203,7 +257,13 @@ def main():
         case = cases_by_id[row["incident"]]
         answer = answers[case.id]
         results = {"incident": case.id}
-        for arm in ("restart", "handoff") if index % 2 == 0 else ("handoff", "restart"):
+        arms = (
+            ("restart", "handoff", "compact")
+            if args.include_compact
+            else ("restart", "handoff")
+        )
+        rotation = index % len(arms)
+        for arm in arms[rotation:] + arms[:rotation]:
             results[arm] = run_once(
                 client,
                 MODEL,
@@ -213,7 +273,7 @@ def main():
                 answer.cause,
                 answer.judgments,
                 incident=case,
-                handoff=build_handoff(row["luna"]) if arm == "handoff" else None,
+                handoff=handoff_for_arm(row["luna"], arm),
             )
         return results
 
@@ -231,7 +291,13 @@ def main():
             os.fsync(log.fileno())
             print(row["incident"], flush=True)
     (args.output / "summary.json").write_text(
-        json.dumps(summarize(baseline, rows, answers, policy), indent=2) + "\n"
+        json.dumps(
+            summarize(
+                baseline, rows, answers, policy, include_compact=args.include_compact
+            ),
+            indent=2,
+        )
+        + "\n"
     )
 
 
