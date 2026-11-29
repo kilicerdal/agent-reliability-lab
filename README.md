@@ -7,6 +7,8 @@
 
 **An AI incident investigator with an independent verdict.** Inject a synthetic failure, let the investigator inspect read-only tools, then check its diagnosis against the known cause and actual workload state.
 
+**Start here: [open the V4.2 recorded workbench](https://kilicerdal.github.io/agent-reliability-lab/#trial-workbench).** No installation, API key or paid model request is needed. [Current release scorecard](docs/release-scorecard.md) · [Replay the evidence offline](docs/reproduce-evidence.md)
+
 Built by **Erdal Kilic** with AI assistance for implementation, tests and documentation. Personal engineering work; no employer systems, customer records or production incidents.
 
 **V2 evaluation:** A recovery-guided prompt passed **23/24** held-out runs compared with **19/24** for the V1 prompt, using the same model and tool fixtures. [Read the evaluation report](docs/v2-evaluation.md) · [Inspect the scorecard](evidence/v2/summary.json)
@@ -15,9 +17,11 @@ Built by **Erdal Kilic** with AI assistance for implementation, tests and docume
 
 **V4 evidence viewer:** Explore the investigation, compare held-out results, and replay recorded approval state in one static site. [Open the live viewer](https://kilicerdal.github.io/agent-reliability-lab/) · [Blind evaluation](https://kilicerdal.github.io/agent-reliability-lab/#blind-evaluation) · [Build and preview locally](docs/v4-viewer.md)
 
-![Working V1 dashboard showing captured investigations and independent outcomes](docs/assets/overview.png)
+![V4.2 recorded trial workbench with filters and inspectable evidence](docs/assets/v4.2-workbench.png)
 
-[Full desktop capture](docs/assets/dashboard-1440.png) · [Mobile capture](docs/assets/dashboard-390.png)
+[Historical V1 dashboard overview](docs/assets/overview.png)
+
+[Historical V1 desktop capture](docs/assets/dashboard-1440.png) · [Historical V1 mobile capture](docs/assets/dashboard-390.png)
 
 **Agent assurance:** inspect the [citation grader, independent benchmark intake, real recovery comparisons, and database-scoped approval](docs/assurance.md).
 
@@ -29,13 +33,15 @@ Built by **Erdal Kilic** with AI assistance for implementation, tests and docume
 
 ## Reviewer journey — five minutes
 
-1. Start the recorded viewer below. No API key is needed to inspect the included captures.
-2. Choose **Worker unavailable**: compare the investigator’s explanation with its cited configuration and workload signals.
-3. Open the independent verdict and execution trace. The agent does not receive the expected answer or choose its own grade.
-4. Inspect [the rejection tests](backend/tests/test_evaluation.py): a plausible answer with invented evidence, a wrong cause, or changed workload state fails.
-5. Read [scope and limitations](docs/evaluation.md) before interpreting a passing result.
+1. [Open the V4.2 workbench](https://kilicerdal.github.io/agent-reliability-lab/#trial-workbench). Filter a recorded trial and inspect its evidence; no local setup is required.
+2. [Compare the held-out V2 results](https://kilicerdal.github.io/agent-reliability-lab/#comparison), including a failed diagnosis and its actual tool trace.
+3. [Inspect the evidence-handoff experiment](https://kilicerdal.github.io/agent-reliability-lab/#evidence-handoff). Fewer fresh reads did not satisfy the citation-support and latency gates; the default stayed unchanged.
+4. Explore the recorded operator-approval replay in the viewer. Distinguish an applied restart from a recovered workload.
+5. Check the [release scorecard](docs/release-scorecard.md), [offline reproduction](docs/reproduce-evidence.md) and [evaluation limits](docs/evaluation.md). The captures are lab-authored synthetic cases, not a production-readiness certificate.
 
-## V1 scope
+The sections below retain the original V1 workload and local runner instructions for historical reproduction. Start with the live recorded workbench to review the current project.
+
+## Historical V1 workload
 
 | Scenario | Actual local fault | Observable effect |
 |---|---|---|
@@ -46,7 +52,7 @@ Built by **Erdal Kilic** with AI assistance for implementation, tests and docume
 
 These are deliberately small **development scenarios**, not held-out cases or production-scale fault reproductions. The SQL delay models latency; it does not demonstrate finding an inefficient query plan. A bounded background worker invocation reproduces the queue behavior; this is not a Kubernetes process-failure test.
 
-## View the captured results
+## Run the historical V1 lab locally
 
 Requires Docker Engine with the Compose v2 plugin. The dashboard is local at **http://localhost:3310**.
 
