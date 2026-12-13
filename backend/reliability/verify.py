@@ -50,7 +50,7 @@ def verify(evidence=ROOT / "evidence" / "v2", fixtures=FIXTURES):
         for key, value in grade(case, diagnosis, row["trace"]).items():
             assert row[key] == value, (row["incident"], row["arm"], row["trial"], key)
     assert summarize(rows, arms) == summary["arms"]
-    print(f"Verified the holdout fixture hash and {len(rows)} captured grades.")
+    return len(rows)
 
 
 if __name__ == "__main__":
@@ -58,4 +58,5 @@ if __name__ == "__main__":
     parser.add_argument("--evidence", type=Path, default=ROOT / "evidence" / "v2")
     parser.add_argument("--fixtures", type=Path, default=FIXTURES)
     args = parser.parse_args()
-    verify(args.evidence, args.fixtures)
+    count = verify(args.evidence, args.fixtures)
+    print(f"Verified the holdout fixture hash and {count} captured grades.")

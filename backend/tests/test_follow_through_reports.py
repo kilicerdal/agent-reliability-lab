@@ -1,10 +1,12 @@
 import json
+import sys
 from pathlib import Path
 
 import pytest
 
 from backend.reliability.escalation_replay import replay, summarize
 from backend.reliability.release_diff import compare as release_diff
+from backend.reliability.release_diff import main as release_diff_main
 from backend.reliability.reviewer_agreement import compare as reviewer_agreement
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -62,3 +64,28 @@ def test_reviewer_agreement_reports_trial_and_dimension():
     ]
     with pytest.raises(ValueError, match="same frozen cohort"):
         reviewer_agreement(first, {**second, "cohort_sha256": "different"})
+
+
+def test_release_diff_stdout_is_json(monkeypatch, capsys):
+    capture = ROOT / "evidence/v2"
+    fixtures = ROOT / "backend/reliability/incidents.json"
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "release_diff",
+            str(capture),
+            str(capture),
+            "--fixtures",
+            str(fixtures),
+            "--arm",
+            "recovery",
+        ],
+    )
+
+    release_diff_main()
+
+    report = json.loads(capsys.readouterr().out)
+    assert report["paired_trials"] == 24
+    assert report["lost_passes"] == []
+    assert report["preserved_passes"] == 23
