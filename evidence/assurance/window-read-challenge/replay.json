@@ -1,0 +1,1595 @@
+{
+  "mode": "scripted_tool_replay",
+  "timeline": [
+    {
+      "incident": "order-delay",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "db_latency",
+      "correct": true,
+      "reads": 2,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "incident": "order-delay",
+      "window": {
+        "start": "2026-12-14T09:11:00Z",
+        "end": "2026-12-14T09:20:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "unknown",
+      "cause": "unknown",
+      "correct": true,
+      "reads": 2,
+      "citations": [],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "incident": "order-delay",
+      "window": {
+        "start": "2026-12-14T09:21:00Z",
+        "end": "2026-12-14T09:30:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "worker_stopped",
+      "cause": "worker_stopped",
+      "correct": true,
+      "reads": 2,
+      "citations": [
+        {
+          "evidence_id": "worker-idle",
+          "detail": "Queued orders show no worker starts.",
+          "context": {
+            "timestamp": "2026-12-14T09:24:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "no_worker_activity"
+          }
+        },
+        {
+          "evidence_id": "worker-paused",
+          "detail": "The order worker pool is paused.",
+          "context": {
+            "timestamp": "2026-12-14T09:25:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "worker_disabled"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              },
+              {
+                "evidence_id": "worker-idle",
+                "detail": "Queued orders show no worker starts.",
+                "context": {
+                  "timestamp": "2026-12-14T09:24:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "no_worker_activity"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              },
+              {
+                "evidence_id": "worker-paused",
+                "detail": "The order worker pool is paused.",
+                "context": {
+                  "timestamp": "2026-12-14T09:25:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "worker_disabled"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "read_trials": [
+    {
+      "policy": "stop",
+      "incident": "targeted-is-enough",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "unknown",
+      "correct": false,
+      "reads": 1,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "targeted",
+      "incident": "targeted-is-enough",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "db_latency",
+      "correct": true,
+      "reads": 2,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "targeted-plus-queue",
+      "incident": "targeted-is-enough",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "db_latency",
+      "correct": true,
+      "reads": 3,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        }
+      ]
+    },
+    {
+      "policy": "broad",
+      "incident": "targeted-is-enough",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "db_latency",
+      "correct": true,
+      "reads": 4,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_health",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        }
+      ]
+    },
+    {
+      "policy": "stop",
+      "incident": "second-source-decisive",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "unknown",
+      "correct": false,
+      "reads": 1,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "targeted",
+      "incident": "second-source-decisive",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "unknown",
+      "correct": false,
+      "reads": 2,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        }
+      ]
+    },
+    {
+      "policy": "targeted-plus-queue",
+      "incident": "second-source-decisive",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "db_latency",
+      "correct": true,
+      "reads": 3,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "queue-lock",
+          "detail": "The order queue trace confirms the active migration lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_queue",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "queue-lock",
+                "detail": "The order queue trace confirms the active migration lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "broad",
+      "incident": "second-source-decisive",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "db_latency",
+      "correct": true,
+      "reads": 4,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "queue-lock",
+          "detail": "The order queue trace confirms the active migration lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_queue",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_health",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "queue-lock",
+                "detail": "The order queue trace confirms the active migration lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "stop",
+      "incident": "second-source-contradicts",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "unknown",
+      "cause": "unknown",
+      "correct": true,
+      "reads": 1,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "targeted",
+      "incident": "second-source-contradicts",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "unknown",
+      "cause": "db_latency",
+      "correct": false,
+      "reads": 2,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "targeted-plus-queue",
+      "incident": "second-source-contradicts",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "unknown",
+      "cause": "unknown",
+      "correct": true,
+      "reads": 3,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        },
+        {
+          "evidence_id": "queued-route",
+          "detail": "The queue trace reports a route mismatch.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_queue",
+            "signal": "upstream_mismatch"
+          }
+        },
+        {
+          "evidence_id": "retired-route",
+          "detail": "The active route points to a retired endpoint.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_queue",
+            "signal": "route_misconfigured"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "queued-route",
+                "detail": "The queue trace reports a route mismatch.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue",
+                  "signal": "upstream_mismatch"
+                }
+              },
+              {
+                "evidence_id": "retired-route",
+                "detail": "The active route points to a retired endpoint.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue",
+                  "signal": "route_misconfigured"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "broad",
+      "incident": "second-source-contradicts",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "unknown",
+      "cause": "unknown",
+      "correct": true,
+      "reads": 4,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        },
+        {
+          "evidence_id": "queued-route",
+          "detail": "The queue trace reports a route mismatch.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_queue",
+            "signal": "upstream_mismatch"
+          }
+        },
+        {
+          "evidence_id": "retired-route",
+          "detail": "The active route points to a retired endpoint.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_queue",
+            "signal": "route_misconfigured"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_health",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "queued-route",
+                "detail": "The queue trace reports a route mismatch.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue",
+                  "signal": "upstream_mismatch"
+                }
+              },
+              {
+                "evidence_id": "retired-route",
+                "detail": "The active route points to a retired endpoint.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue",
+                  "signal": "route_misconfigured"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "stop",
+      "incident": "second-source-noise",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "unknown",
+      "correct": false,
+      "reads": 1,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "targeted",
+      "incident": "second-source-noise",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "db_latency",
+      "correct": true,
+      "reads": 2,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "policy": "targeted-plus-queue",
+      "incident": "second-source-noise",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "db_latency",
+      "correct": true,
+      "reads": 3,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        }
+      ]
+    },
+    {
+      "policy": "broad",
+      "incident": "second-source-noise",
+      "window": {
+        "start": "2026-12-14T09:00:00Z",
+        "end": "2026-12-14T09:10:00Z",
+        "service": "orders",
+        "environment": "lab"
+      },
+      "expected": "db_latency",
+      "cause": "db_latency",
+      "correct": true,
+      "reads": 4,
+      "citations": [
+        {
+          "evidence_id": "db-wait",
+          "detail": "Order queries wait on a lock.",
+          "context": {
+            "timestamp": "2026-12-14T09:04:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_logs",
+            "signal": "db_wait"
+          }
+        },
+        {
+          "evidence_id": "db-lock",
+          "detail": "A migration lock is active.",
+          "context": {
+            "timestamp": "2026-12-14T09:05:00Z",
+            "service": "orders",
+            "environment": "lab",
+            "source": "read_deployments",
+            "signal": "db_setting"
+          }
+        }
+      ],
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_health",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "cache-noise",
+                "detail": "The cache hit rate is unchanged.",
+                "context": {
+                  "timestamp": "2026-12-14T09:06:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_health"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "ok": true,
+          "result": {
+            "records": []
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "stop": {
+      "correct": 1,
+      "trials": 4,
+      "tool_reads": 4
+    },
+    "targeted": {
+      "correct": 2,
+      "trials": 4,
+      "tool_reads": 8
+    },
+    "targeted-plus-queue": {
+      "correct": 4,
+      "trials": 4,
+      "tool_reads": 12
+    },
+    "broad": {
+      "correct": 4,
+      "trials": 4,
+      "tool_reads": 16
+    }
+  }
+}
