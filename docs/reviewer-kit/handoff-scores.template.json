@@ -1,0 +1,14 @@
+{
+  "reviewer": "replace-with-reviewer-id",
+  "packet_sha256": "replace-with-packet-sha256",
+  "scores": [
+    {
+      "trial": "handoff-01",
+      "unresolved_question_clear": true,
+      "evidence_inspectable": true,
+      "next_check_actionable": true,
+      "needs_trace_reread": false,
+      "reread_reason": null
+    }
+  ]
+}

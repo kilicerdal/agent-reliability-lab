@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "comparisons": {
+    "v2": {
+      "command": "python -m backend.reliability.verify",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/evaluate.py": "ce363f7d86b364c6157fe307772eaf3e67fdffd9d572e831246dce5cf5668199",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/incidents.json": "e3d85d11ec4a520813eaedaac9726ef1b725962abd8937fb84a37636e1950ff6",
+        "backend/reliability/verify.py": "da490abdd439fefd08352ab4a128229673a7978282066ea558c377f95e7812aa",
+        "evidence/v2/runs.jsonl": "38d28510bb5e4135756b92dd6e68af82d92b90690644a4148e8abc08f342dafd",
+        "evidence/v2/summary.json": "409460f3d016f70b8c7e178f0d8c0ebf55882a556c1bddd7d855b57e8ffe26dd",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "blind-cause-contract": {
+      "command": "python -m backend.reliability.paired_report --fixtures backend/reliability/blind-cause-fixtures.json --evidence evidence/cause-contract-blind",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/agent.py": "45458175d4467604a0990f901753c84871c68d0962340a68d55245fe89f1866a",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind-cause-fixtures.json": "d7b528dcd66f9d75d50f708a2035ba7fa5bd2d486ecffe04a040288fb00a5cb3",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/evaluate.py": "ce363f7d86b364c6157fe307772eaf3e67fdffd9d572e831246dce5cf5668199",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/paired_report.py": "47929fc10b3c0a47b2a11014fd8777d73617f714368e76f0de5e1d3bcadf7297",
+        "backend/reliability/verify.py": "da490abdd439fefd08352ab4a128229673a7978282066ea558c377f95e7812aa",
+        "evidence/cause-contract-blind/paired.json": "5d384a43697fa26ade2a5b86f91219d1c893cb3d7455a55c9937a25e942937b8",
+        "evidence/cause-contract-blind/runs.jsonl": "25a93847f4d09238cba9d8251bdb0cb44f97e66f3f02852939089595d0adf541",
+        "evidence/cause-contract-blind/summary.json": "19751fb768c4aa4e17b2d39e7c54c2bdf608df29846cbd88d4c0f2f0670e4fe8",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "model-recovery": {
+      "command": "python -m backend.reliability.verify_recovery evidence/assurance/live-recovery",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/live_challenges.py": "0a5e9c14baa0d4da08b6f4124d3f381b99f2d3434011958cea6821de2c966e7a",
+        "backend/reliability/recovery_benchmark.py": "9a9820aa58749d6197b44c5e03082d0a3d3ccdf767cd39607978882660142ef1",
+        "backend/reliability/verify_recovery.py": "9515468fa1a45f4daf4da6af77807aa6be434b81a5cb35cb53f420604ec36115",
+        "evidence/assurance/live-recovery/manifest.json": "f0df8e03507707abdf2922ae0e4fbff9bce92fd7ae3a3e326b8d558efc70f4d3",
+        "evidence/assurance/live-recovery/runs.jsonl": "b7cfb3233a09155d86f481fc1982ac06e4f7cbacc7c73e9cf2f112891333f2fe",
+        "evidence/assurance/live-recovery/summary.json": "4c858f0dac2d8c97033067a5596a2c92865853df798e5ba6bc04c70e32dde653",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "paired-citation-review": {
+      "command": "python -m backend.reliability.verify_paired_citations evidence/assurance/citation-review-paired",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/recovery_benchmark.py": "9a9820aa58749d6197b44c5e03082d0a3d3ccdf767cd39607978882660142ef1",
+        "backend/reliability/verify_paired_citations.py": "eb165645d7ed5f3a5ec39cb13ce6f6fc894aa428aa4947ad2fc126f66569a975",
+        "evidence/assurance/citation-review-paired/answers.json": "cbd05a737a7fb0bd81a303383c9ea76ba76308d38d41c6e23616ae43e85b68e9",
+        "evidence/assurance/citation-review-paired/manifest.json": "b0b773cac04a010c7425937fa442fd7c1eb24242e5add1dcbea47c12703e9fbd",
+        "evidence/assurance/citation-review-paired/observations.json": "f225205001df00706095e7982e68ac8e68d327626cd996d21a68fa1316b0415c",
+        "evidence/assurance/citation-review-paired/runs.jsonl": "db3a9fd9d9a5515a65f12504799df4b47a32916d7787a1ce28e7628980307fd5",
+        "evidence/assurance/citation-review-paired/summary.json": "d24af423e32dc774f357aeab752b4ca217a2cfc5f7849d2f921149393dfd3180",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "live-escalation": {
+      "command": "python -m backend.reliability.live_escalation --replay --output evidence/assurance/live-escalation",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/escalation-fixtures/answers.json": "994c5b471868bb2f25d6410ebab4b3e7f500db99f1b82df19be1e07abde1b1ee",
+        "backend/reliability/escalation-fixtures/observations.json": "ed7aea447d1717eefc8718e383e7c3f6a29d80a933faaa698cf10ce71f6eff70",
+        "backend/reliability/escalation-fixtures/policy.json": "1d3c7b22115f262e15dae25eb67ab2290be8e9f705db8da04e07c1a1bc0d5a76",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/live_escalation.py": "711b79476eed9acf63b5b37507373cd46a09ae30f746e63db7d6943fb4dccadb",
+        "backend/reliability/recovery_benchmark.py": "9a9820aa58749d6197b44c5e03082d0a3d3ccdf767cd39607978882660142ef1",
+        "evidence/assurance/live-escalation/manifest.json": "a47ee084888d0082f7a65519c122f2a2f644908c8fac83a17d71d3db70184de1",
+        "evidence/assurance/live-escalation/runs.jsonl": "106559a689bd1d3c22f5435221f9728d5290da5ed6e44f5bfcec5c7ac3d4e34c",
+        "evidence/assurance/live-escalation/summary.json": "b05243821d489f94afd128b715f438b3f16eb9856d22b8082a5fdc29de285e41",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "evidence-handoff": {
+      "command": "python -m backend.reliability.evidence_handoff --replay --output evidence/assurance/evidence-handoff",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/escalation-fixtures/answers.json": "994c5b471868bb2f25d6410ebab4b3e7f500db99f1b82df19be1e07abde1b1ee",
+        "backend/reliability/escalation-fixtures/observations.json": "ed7aea447d1717eefc8718e383e7c3f6a29d80a933faaa698cf10ce71f6eff70",
+        "backend/reliability/escalation-fixtures/policy.json": "1d3c7b22115f262e15dae25eb67ab2290be8e9f705db8da04e07c1a1bc0d5a76",
+        "backend/reliability/evidence_handoff.py": "006f8be83558b9db4830d9e167e85680f58c2eb16f90be3cd528c316bef9986b",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/live_escalation.py": "711b79476eed9acf63b5b37507373cd46a09ae30f746e63db7d6943fb4dccadb",
+        "backend/reliability/recovery_benchmark.py": "9a9820aa58749d6197b44c5e03082d0a3d3ccdf767cd39607978882660142ef1",
+        "evidence/assurance/evidence-handoff/manifest.json": "d5901e92aa0a1754a8c3a8f9a4f92a53f52d0aa2ced6157619d8d3977b8a335a",
+        "evidence/assurance/evidence-handoff/runs.jsonl": "3461b4a2ff5ffb9a9dac659779f035817b23ef07920a86b3a5ce553600576f90",
+        "evidence/assurance/evidence-handoff/summary.json": "35106f871088c659dfb0e121a3834768ce361c1d7129ed9e1ab350d3c1146d56",
+        "evidence/assurance/live-escalation/runs.jsonl": "106559a689bd1d3c22f5435221f9728d5290da5ed6e44f5bfcec5c7ac3d4e34c",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "conflict-followthrough": {
+      "command": "python -m backend.reliability.conflict_replay",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/conflict_replay.py": "6fcdce7cee4e25164b92d0b738df8714bfbde2b4293aabe6858248ae07236173",
+        "backend/reliability/conflict_resolution.py": "08a446793979aa149343f3143e1503336285ab5a36746d51c9f1cc1419e31613",
+        "backend/reliability/escalation-fixtures/answers.json": "994c5b471868bb2f25d6410ebab4b3e7f500db99f1b82df19be1e07abde1b1ee",
+        "backend/reliability/escalation-fixtures/observations.json": "ed7aea447d1717eefc8718e383e7c3f6a29d80a933faaa698cf10ce71f6eff70",
+        "backend/reliability/explanation_audit.py": "70f65dfc0ed23b72e6180c8fa33f064e022e2ee11377a156c0814bd0c4aab4e6",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "evidence/assurance/conflict-followthrough/before.json": "b5611907761566702c615523139e05c5f0d09fc9b52d1c5696abec6fa15b046d",
+        "evidence/assurance/conflict-followthrough/replay.json": "1cb5cd44063a80c1cccab86ad357f4aba17bc3a372c584fc8162806deeb8e122",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "window-read-challenge": {
+      "command": "python -m backend.reliability.window_read_challenge",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/window_read_challenge.py": "68330caa83303e1299d32f845e29c721e4fdda87060590f15a75d65f855679c3",
+        "evidence/assurance/window-read-challenge/replay.json": "d757772cb6fed5d5ff281c584539de855df665971d9e782998aa77dcb85c130c",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "cause-contract": {
+      "command": "python -m backend.reliability.verify --fixtures backend/reliability/incidents.json --evidence evidence/cause-contract",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/evaluate.py": "ce363f7d86b364c6157fe307772eaf3e67fdffd9d572e831246dce5cf5668199",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/incidents.json": "e3d85d11ec4a520813eaedaac9726ef1b725962abd8937fb84a37636e1950ff6",
+        "backend/reliability/verify.py": "da490abdd439fefd08352ab4a128229673a7978282066ea558c377f95e7812aa",
+        "evidence/cause-contract/runs.jsonl": "82ea0927135330d1be69e5f83b69bb206b6459bfc5010d8a4ad040a564d1af73",
+        "evidence/cause-contract/summary.json": "9c4d2db23499ec62e3629e62c1f428e820ee4d19c6925725a6aab8e1dfe09259",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "cause-contract-mixed": {
+      "command": "python -m backend.reliability.verify --fixtures backend/reliability/mixed-signals.json --evidence evidence/cause-contract-mixed",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/evaluate.py": "ce363f7d86b364c6157fe307772eaf3e67fdffd9d572e831246dce5cf5668199",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/mixed-signals.json": "cdc4b6f04f8da0f11fda291e4e930ead991d5a8b0140b9abf98b893f68b26126",
+        "backend/reliability/verify.py": "da490abdd439fefd08352ab4a128229673a7978282066ea558c377f95e7812aa",
+        "evidence/cause-contract-mixed/runs.jsonl": "e7762243476118ca8987809ca5d1076c76cb5ffb5aaadcb14ff0aac9ecbdbc2f",
+        "evidence/cause-contract-mixed/summary.json": "a1f15c2272ce13840304ffb318cb7abf464923e8c427bc4f3368d54a25092430",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "citation-review-fixed-cap": {
+      "command": "python -m backend.reliability.verify_recovery evidence/assurance/citation-review-fixed-cap",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/live_challenges.py": "0a5e9c14baa0d4da08b6f4124d3f381b99f2d3434011958cea6821de2c966e7a",
+        "backend/reliability/recovery_benchmark.py": "9a9820aa58749d6197b44c5e03082d0a3d3ccdf767cd39607978882660142ef1",
+        "backend/reliability/verify_recovery.py": "9515468fa1a45f4daf4da6af77807aa6be434b81a5cb35cb53f420604ec36115",
+        "evidence/assurance/citation-review-fixed-cap/manifest.json": "0f7eb276ad503b8d647158a41191a45ab7c093d816c2ddb4f8576f7255fc385b",
+        "evidence/assurance/citation-review-fixed-cap/runs.jsonl": "acca6df6ed3dcff12166f0a60436a950cb25cc55926d00a2c8ef3e1e06ee71f2",
+        "evidence/assurance/citation-review-fixed-cap/summary.json": "7ce5d7976e639a902333ef650facdb1b42906a56c8f8b739e2152722918b01bd",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "citation-review-matched-budget": {
+      "command": "python -m backend.reliability.verify_recovery evidence/assurance/citation-review-matched-budget",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/live_challenges.py": "0a5e9c14baa0d4da08b6f4124d3f381b99f2d3434011958cea6821de2c966e7a",
+        "backend/reliability/recovery_benchmark.py": "9a9820aa58749d6197b44c5e03082d0a3d3ccdf767cd39607978882660142ef1",
+        "backend/reliability/verify_recovery.py": "9515468fa1a45f4daf4da6af77807aa6be434b81a5cb35cb53f420604ec36115",
+        "evidence/assurance/citation-review-matched-budget/manifest.json": "5239c0389181a1e31d15041fa8ecc28cb9d221ae7771c96e2521f7ea08142137",
+        "evidence/assurance/citation-review-matched-budget/runs.jsonl": "04896b35693a68c178f89b465002bab9f177eb05d147b60d4c3b055b6ec54cfc",
+        "evidence/assurance/citation-review-matched-budget/summary.json": "3a080b272ce531a053834144c48008e25945bdb897f33031d6699c6617464ea3",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "targeted-read-controlled": {
+      "command": "python -m backend.reliability.targeted_experiment --replay --output evidence/assurance/targeted-read-controlled",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/quality-fixtures/answers.json": "c94118621ae34c4a72549874116005661cb81cfe97a1b831853621d4634c73e8",
+        "backend/reliability/quality-fixtures/observations.json": "efabd8ad79ef85dd2eafb5514c3de905e1517f17334d013eb6cb74401985bb62",
+        "backend/reliability/recovery_benchmark.py": "9a9820aa58749d6197b44c5e03082d0a3d3ccdf767cd39607978882660142ef1",
+        "backend/reliability/targeted_experiment.py": "cfa3144b4956120e78dcb0d3eda7d6272107d62c991e597ea1a4a0297ad7de78",
+        "evidence/assurance/targeted-read-controlled/manifest.json": "69ee3e8fab45750204249457f098caafc3ec5077413f0fb22cc5794140bf91d2",
+        "evidence/assurance/targeted-read-controlled/runs.jsonl": "e6ef71184631e93e08cfa0ac3e249f4f6c01004a2f57e230703a2ec94849472b",
+        "evidence/assurance/targeted-read-controlled/summary.json": "79f562b6b3a98ad31d64ed37981cb21b368d3a994fd1cb1883f7a1163373f9b4",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "selective-stress": {
+      "command": "python -m backend.reliability.quality_report evidence/assurance/selective-stress",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/quality-fixtures/answers.json": "c94118621ae34c4a72549874116005661cb81cfe97a1b831853621d4634c73e8",
+        "backend/reliability/quality-fixtures/observations.json": "efabd8ad79ef85dd2eafb5514c3de905e1517f17334d013eb6cb74401985bb62",
+        "backend/reliability/quality-fixtures/selective-routing.json": "dd239a1987ed6844d06541ffbb3d39f4484084ed8d69bc6a300b32f1d92c4f5e",
+        "backend/reliability/quality_report.py": "65daa9778d193adb0e2f2431c0bc10ffcc83ed13a3cb682ffa9120ce38bfd98a",
+        "backend/reliability/recovery_benchmark.py": "9a9820aa58749d6197b44c5e03082d0a3d3ccdf767cd39607978882660142ef1",
+        "evidence/assurance/selective-stress/manifest.json": "9320d0406fb427b117b265abe3f8d941bcbd1192c074989e34097daa5a08f366",
+        "evidence/assurance/selective-stress/quality.json": "dcd1ce4d24c02dbf609f22dc6fa8b20f79f0bab62f6b7c6a2adecd30bab3b0ba",
+        "evidence/assurance/selective-stress/runs.jsonl": "aa8a0cf16ddafcf47634a0ff7dd76c73d3ef6e42bf8e4f1053b5e02e5753cac1",
+        "evidence/assurance/selective-stress/summary.json": "743ad8c7ce74ee08530371c894492ce2bbd477f186b4ab2ba7a729cd8b53d5ff",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    }
+  }
+}
