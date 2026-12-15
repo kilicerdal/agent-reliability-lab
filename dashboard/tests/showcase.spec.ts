@@ -262,6 +262,15 @@ test("V1 investigation, V2 failure, and V3 replay use static evidence", async ({
     manifest.getByRole("heading", { name: "Revised cause · unknown" }),
   ).toBeVisible();
 
+  const challenge = page.locator("#conflict-challenge");
+  await expect(challenge).toContainText(
+    "54/54 lab-authored cases passed offline",
+  );
+  await challenge.getByText("rival read later · 6/6", { exact: true }).click();
+  await expect(
+    challenge.getByText(/2 reads: db_latency → 3 reads: unknown/).first(),
+  ).toBeVisible();
+
   expect(unexpected).toEqual([]);
 });
 

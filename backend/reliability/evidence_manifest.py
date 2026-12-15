@@ -138,6 +138,15 @@ COMPARISONS["selective-stress"] = entry(
 )
 
 
+COMPARISONS["conflict-challenge-matrix"] = entry(
+    ASSURANCE + "conflict-challenge",
+    ("summary.json",),
+    (),
+    ("conflict_challenge", "conflict_resolution", "window_read_challenge"),
+    "python -m backend.reliability.conflict_challenge",
+)
+
+
 def build(root=ROOT):
     comparisons = {}
     for name, spec in COMPARISONS.items():

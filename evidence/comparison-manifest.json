@@ -112,7 +112,7 @@
         "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
         "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
         "backend/reliability/conflict_replay.py": "3e47ece45f4c40d1377a68bf32d38e5325703fe42dadbe19ab9adea2f73d41d4",
-        "backend/reliability/conflict_resolution.py": "08a446793979aa149343f3143e1503336285ab5a36746d51c9f1cc1419e31613",
+        "backend/reliability/conflict_resolution.py": "563dc167d9a7dafa6c442d154409161eb8696c20770614841f70ccc6628cd5c0",
         "backend/reliability/escalation-fixtures/answers.json": "994c5b471868bb2f25d6410ebab4b3e7f500db99f1b82df19be1e07abde1b1ee",
         "backend/reliability/escalation-fixtures/observations.json": "ed7aea447d1717eefc8718e383e7c3f6a29d80a933faaa698cf10ce71f6eff70",
         "backend/reliability/explanation_audit.py": "70f65dfc0ed23b72e6180c8fa33f064e022e2ee11377a156c0814bd0c4aab4e6",
@@ -230,6 +230,20 @@
         "evidence/assurance/selective-stress/quality.json": "dcd1ce4d24c02dbf609f22dc6fa8b20f79f0bab62f6b7c6a2adecd30bab3b0ba",
         "evidence/assurance/selective-stress/runs.jsonl": "aa8a0cf16ddafcf47634a0ff7dd76c73d3ef6e42bf8e4f1053b5e02e5753cac1",
         "evidence/assurance/selective-stress/summary.json": "743ad8c7ce74ee08530371c894492ce2bbd477f186b4ab2ba7a729cd8b53d5ff",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
+    },
+    "conflict-challenge-matrix": {
+      "command": "python -m backend.reliability.conflict_challenge",
+      "sha256": {
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/conflict_challenge.py": "ca96e72c52f28cfd059cb995127970583efa77f4a8c868be2076359884ba6936",
+        "backend/reliability/conflict_resolution.py": "563dc167d9a7dafa6c442d154409161eb8696c20770614841f70ccc6628cd5c0",
+        "backend/reliability/incident_quality.py": "7606ebce1919a3402934cc34a37dc1d5af81ea70bc7f4071c670968c05c9a162",
+        "backend/reliability/window_read_challenge.py": "68330caa83303e1299d32f845e29c721e4fdda87060590f15a75d65f855679c3",
+        "evidence/assurance/conflict-challenge/summary.json": "04a5922b8f382b7333cc1e1ec312830d5ce5ea8a8b21be9c9cc089d67ede3a52",
         "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
       }
     }
