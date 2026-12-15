@@ -4,8 +4,8 @@ updates:
     directory: /
     # Frozen model captures and reviewer examples are evidence, not upgrade targets.
     exclude-paths:
-      - /evidence/**
-      - /docs/reviewer-kit/**
+      - evidence/**
+      - docs/reviewer-kit/**
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
