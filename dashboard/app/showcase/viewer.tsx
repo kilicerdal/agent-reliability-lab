@@ -835,6 +835,12 @@ export default function Showcase({
           <div>
             <a
               download
+              href={`${process.env.NEXT_PUBLIC_LAB_BASE_PATH || ""}/recordings/comparison-manifest.json`}
+            >
+              Comparison manifest · JSON ↓
+            </a>
+            <a
+              download
               href={`${process.env.NEXT_PUBLIC_LAB_BASE_PATH || ""}/recordings/v1-captures.json`}
             >
               V1 captures · JSON ↓

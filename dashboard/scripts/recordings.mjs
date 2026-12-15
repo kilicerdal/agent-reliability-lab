@@ -23,6 +23,7 @@ await writeFile(
   JSON.stringify(runs, null, 2) + "\n",
 );
 for (const [source, name] of [
+  ["comparison-manifest.json", "comparison-manifest.json"],
   ["v2/summary.json", "v2-scorecard.json"],
   ["v2/runs.jsonl", "v2-traces.jsonl"],
   ["v3/boundaries.json", "v3-approval.json"],
