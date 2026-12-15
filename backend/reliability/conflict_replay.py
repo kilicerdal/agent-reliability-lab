@@ -1,5 +1,6 @@
 """Regrade recorded conflict trials before and after the scoped conflict guard."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -57,5 +58,75 @@ def replay():
     return results
 
 
+def replay_controls():
+    cases, answers, _ = load_suite(
+        FIXTURES / "observations.json", FIXTURES / "answers.json"
+    )
+    cases_by_id = {case.id: case for case in cases}
+    capture = CAPTURE.parent / "live-escalation/runs.jsonl"
+    results = []
+    for line in capture.read_text().splitlines():
+        row = json.loads(line)
+        incident = row["incident"]
+        answer = answers[incident]
+        if answer.cause == "unknown":
+            continue
+        for arm in ("luna", "sol"):
+            run = row[arm]
+            before = SupportedDiagnosis.model_validate(run["diagnosis"])
+            old_grade = grade_claims(
+                before, answer.cause, run["trace"], answer.judgments
+            )
+            if old_grade != run["verdict"]:
+                raise ValueError(
+                    f"Recorded control verdict differs for {incident}/{arm}"
+                )
+            after = resolve_conflict(cases_by_id[incident], before, run["trace"])
+            new_grade = grade_claims(
+                after, answer.cause, run["trace"], answer.judgments
+            )
+            results.append(
+                {
+                    "incident": incident,
+                    "model": run["model"],
+                    "unchanged": before == after,
+                    "before_grade": old_grade,
+                    "after_grade": new_grade,
+                }
+            )
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--with-controls", action="store_true")
+    args = parser.parse_args()
+    conflicts = replay()
+    if not args.with_controls:
+        print(json.dumps(conflicts, indent=2))
+        return 0
+    controls = replay_controls()
+    passed = (
+        len(conflicts) == 8
+        and all(
+            row["after_grade"]["passed"] and row["audit"]["passed"] for row in conflicts
+        )
+        and len(controls) == 16
+        and len({(row["incident"], row["model"]) for row in controls}) == len(controls)
+        and all(
+            row["unchanged"]
+            and row["before_grade"]["passed"]
+            and row["after_grade"]["passed"]
+            for row in controls
+        )
+    )
+    print(
+        json.dumps(
+            {"passed": passed, "conflicts": conflicts, "controls": controls}, indent=2
+        )
+    )
+    return int(not passed)
+
+
 if __name__ == "__main__":
-    print(json.dumps(replay(), indent=2))
+    raise SystemExit(main())

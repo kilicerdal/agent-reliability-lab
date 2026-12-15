@@ -80,9 +80,9 @@ COMPARISONS = {
     "conflict-followthrough": entry(
         ASSURANCE + "conflict-followthrough",
         ("before.json", "replay.json"),
-        ESCALATION_INPUTS[:2],
+        (*ESCALATION_INPUTS[:2], ASSURANCE + "live-escalation/runs.jsonl"),
         ("conflict_replay", "conflict_resolution", "explanation_audit"),
-        "python -m backend.reliability.conflict_replay",
+        "python -m backend.reliability.conflict_replay --with-controls",
     ),
     "window-read-challenge": entry(
         ASSURANCE + "window-read-challenge",

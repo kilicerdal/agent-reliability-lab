@@ -1,8 +1,9 @@
 import json
+import sys
 
 from backend.reliability.assurance import SupportedDiagnosis
 from backend.reliability.blind_intake import load_suite
-from backend.reliability.conflict_replay import CAPTURE, FIXTURES, replay
+from backend.reliability.conflict_replay import CAPTURE, FIXTURES, main, replay
 from backend.reliability.conflict_resolution import resolve_conflict
 from backend.reliability.explanation_audit import Assertion, Citation, audit
 
@@ -65,24 +66,12 @@ def test_guard_requires_both_order_gap_records_and_audit_rejects_missing_or_stal
     )
 
 
-def test_guard_preserves_recorded_clear_cause_outcomes():
-    cases, _, _ = load_suite(FIXTURES / "observations.json", FIXTURES / "answers.json")
-    cases_by_id = {case.id: case for case in cases}
-    capture = CAPTURE.parent / "live-escalation/runs.jsonl"
-    checked = 0
-    for row in map(json.loads, capture.read_text().splitlines()):
-        for arm in ("luna", "sol"):
-            recorded = row[arm]
-            if not recorded["verdict"]["passed"] or (
-                recorded["diagnosis"]["cause"] == "unknown"
-            ):
-                continue
-            diagnosis = SupportedDiagnosis.model_validate(recorded["diagnosis"])
-            assert (
-                resolve_conflict(
-                    cases_by_id[row["incident"]], diagnosis, recorded["trace"]
-                )
-                is diagnosis
-            )
-            checked += 1
-    assert checked > 0
+def test_conflict_gate_preserves_all_recorded_controls(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["conflict_replay", "--with-controls"])
+    assert main() == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["passed"]
+    assert len(report["controls"]) == 16
+    assert all(
+        row["unchanged"] and row["after_grade"]["passed"] for row in report["controls"]
+    )
