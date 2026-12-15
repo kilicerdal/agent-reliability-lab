@@ -260,7 +260,9 @@ const escalationDecisions = (
       incident,
       escalated: fallback !== null,
       confidence: assessment?.confidence ?? null,
-      missingSignals: handoff?.missing_signals ?? {},
+      missingSignals: Object.entries(handoff?.missing_signals ?? {}).map(
+        ([cause, signals]) => ({ cause, signals }),
+      ),
       conflictingCauses: handoff?.conflicting_causes ?? [],
       suggestedRead: handoff?.next_tool ?? null,
       actualFollowup: quality.followup_tool ?? null,

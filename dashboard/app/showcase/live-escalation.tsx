@@ -31,7 +31,7 @@ export type EscalationEvidence = {
     incident: string;
     escalated: boolean;
     confidence: string | null;
-    missingSignals: Record<string, string[]>;
+    missingSignals: { cause: string; signals: string[] }[];
     conflictingCauses: string[];
     suggestedRead: string | null;
     actualFollowup: string | null;
@@ -158,7 +158,7 @@ export default function LiveEscalation({
           ))}
         </select>
         {decision && (
-          <div aria-label="Recorded escalation decision">
+          <div role="region" aria-label="Recorded escalation decision">
             <p>
               <strong>
                 {decision.escalated ? "Escalated to Sol" : "Stopped after Luna"}
@@ -169,7 +169,7 @@ export default function LiveEscalation({
             {decision.conflictingCauses.length > 0 && (
               <p>Conflicting causes: {decision.conflictingCauses.join(", ")}</p>
             )}
-            {Object.entries(decision.missingSignals).map(([cause, signals]) => (
+            {decision.missingSignals.map(({ cause, signals }) => (
               <p key={cause}>
                 Missing for <code>{cause}</code>: {signals.join(", ")}
               </p>
