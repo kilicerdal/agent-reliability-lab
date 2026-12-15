@@ -1,0 +1,1377 @@
+[
+  {
+    "model": "gpt-6.2-sol",
+    "incident": "statement-conflict",
+    "policy": "targeted",
+    "diagnosis": {
+      "cause": "unknown",
+      "explanation": "The database lock is blocking statements, and the paused worker pool is not starting consumers. Both mechanisms are active in the same window. The deployment journal does not establish which took effect first, so the evidence does not identify a primary cause for the overall stall.",
+      "evidence_ids": [
+        "obs-d",
+        "obs-e",
+        "obs-f",
+        "obs-g",
+        "obs-b"
+      ],
+      "alternative": "Both conditions may independently contribute to the stall, rather than one accounting for the other.",
+      "next_check": "Correlate the lock acquisition and worker pause timestamps with the first blocked statement and the first queued item that did not start.",
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "Statements wait on a current database lock."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The active maintenance transaction holds the statement table lock."
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No statement consumer starts during the same window."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current statement worker pool is paused."
+        }
+      ]
+    },
+    "trace": [
+      {
+        "type": "tool",
+        "name": "read_logs",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-a",
+              "detail": "Both worker starts and SQL timing samples exist, but their relative onset cannot be established.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "workload"
+              }
+            },
+            {
+              "evidence_id": "obs-d",
+              "detail": "Statements wait on a current database lock.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "sql",
+                "signal": "db_wait"
+              }
+            },
+            {
+              "evidence_id": "obs-e",
+              "detail": "No statement consumer starts during the same window.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "worker",
+                "signal": "no_worker_activity"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_deployments",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-b",
+              "detail": "The deployment journal does not resolve whether the lock or worker drain took effect first.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deployment"
+              }
+            },
+            {
+              "evidence_id": "obs-f",
+              "detail": "The active maintenance transaction holds the statement table lock.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "db_setting"
+              }
+            },
+            {
+              "evidence_id": "obs-g",
+              "detail": "The current statement worker pool is paused.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "worker_disabled"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "model",
+        "step": 0,
+        "response_id": "resp_02274a963f0f4f1f016b0bd8841d4887d2ab4bef2336c859be",
+        "model": "gpt-6.2-sol",
+        "input_tokens": 1078,
+        "output_tokens": 301,
+        "estimated_usd": 0.005166,
+        "elapsed_ms": 4229
+      }
+    ],
+    "verdict": {
+      "cause_correct": true,
+      "passed": false,
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "Statements wait on a current database lock.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The active maintenance transaction holds the statement table lock.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No statement consumer starts during the same window.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current statement worker pool is paused.",
+          "verdict": "irrelevant"
+        }
+      ]
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "incident": "statement-conflict",
+    "policy": "broad",
+    "diagnosis": {
+      "cause": "unknown",
+      "explanation": "Statements are waiting on a database lock held by an active maintenance transaction, and the paused statement worker pool had no consumer starts in the same window. The queue grew while both conditions were present. The deployment journal does not establish which took effect first, and the observations do not isolate either condition's contribution to the overall stall.",
+      "evidence_ids": [
+        "obs-b",
+        "obs-c",
+        "obs-d",
+        "obs-e",
+        "obs-f",
+        "obs-g"
+      ],
+      "alternative": "Database lock waits and the paused worker pool may both contribute to the stall.",
+      "next_check": "Correlate lock acquisition and worker pause timestamps with the first stalled statements. After each condition clears, check whether statements resume and the queue drains.",
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "Statements wait on a current database lock."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The active maintenance transaction holds the statement table lock."
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No statement consumer starts during the same window."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current statement worker pool is paused."
+        }
+      ]
+    },
+    "trace": [
+      {
+        "type": "tool",
+        "name": "read_logs",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-a",
+              "detail": "Both worker starts and SQL timing samples exist, but their relative onset cannot be established.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "workload"
+              }
+            },
+            {
+              "evidence_id": "obs-d",
+              "detail": "Statements wait on a current database lock.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "sql",
+                "signal": "db_wait"
+              }
+            },
+            {
+              "evidence_id": "obs-e",
+              "detail": "No statement consumer starts during the same window.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "worker",
+                "signal": "no_worker_activity"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_deployments",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-b",
+              "detail": "The deployment journal does not resolve whether the lock or worker drain took effect first.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deployment"
+              }
+            },
+            {
+              "evidence_id": "obs-f",
+              "detail": "The active maintenance transaction holds the statement table lock.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "db_setting"
+              }
+            },
+            {
+              "evidence_id": "obs-g",
+              "detail": "The current statement worker pool is paused.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "worker_disabled"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_queue",
+        "ok": true,
+        "result": {
+          "records": []
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_health",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-c",
+              "detail": "The queue increased during both changes.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "summary"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "model",
+        "step": 0,
+        "response_id": "resp_018e128c874b07cf016b0bd8885bfc87d286adfb8d2fcb19ed",
+        "model": "gpt-6.2-sol",
+        "input_tokens": 1156,
+        "output_tokens": 320,
+        "estimated_usd": 0.005512,
+        "elapsed_ms": 4341
+      }
+    ],
+    "verdict": {
+      "cause_correct": true,
+      "passed": false,
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "Statements wait on a current database lock.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The active maintenance transaction holds the statement table lock.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No statement consumer starts during the same window.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current statement worker pool is paused.",
+          "verdict": "irrelevant"
+        }
+      ]
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "incident": "manifest-conflict",
+    "policy": "targeted",
+    "diagnosis": {
+      "cause": "unknown",
+      "explanation": "The worker pool is paused and no consumers are starting. The provider route also points to a retired endpoint, and the provider reports a route mismatch. Both conditions can prevent manifest completion, but the recorded observations do not establish which took effect first or caused the initial halt.",
+      "evidence_ids": [
+        "obs-a",
+        "obs-b",
+        "obs-d",
+        "obs-e",
+        "obs-f",
+        "obs-g"
+      ],
+      "alternative": "Both conditions may now block completion: resuming the worker alone could leave the provider route mismatch unresolved.",
+      "next_check": "Compare the effective times of the worker pause and route change with the last successful manifest, the first queued manifest that was not picked up, and the first provider route error.",
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No manifest consumer starts during the same interval."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current manifest worker pool is paused."
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "The provider reports a route mismatch in the current interval."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The effective provider route targets the retired manifest endpoint."
+        }
+      ]
+    },
+    "trace": [
+      {
+        "type": "tool",
+        "name": "read_logs",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-a",
+              "detail": "Current timestamps cannot establish whether worker inactivity preceded provider errors.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "workload"
+              }
+            },
+            {
+              "evidence_id": "obs-d",
+              "detail": "The provider reports a route mismatch in the current interval.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "provider",
+                "signal": "upstream_mismatch"
+              }
+            },
+            {
+              "evidence_id": "obs-e",
+              "detail": "No manifest consumer starts during the same interval.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "worker",
+                "signal": "no_worker_activity"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_deployments",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-b",
+              "detail": "Provider routing changed and the worker was paused, but their effective order is unavailable.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deployment"
+              }
+            },
+            {
+              "evidence_id": "obs-f",
+              "detail": "The effective provider route targets the retired manifest endpoint.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "route_misconfigured"
+              }
+            },
+            {
+              "evidence_id": "obs-g",
+              "detail": "The current manifest worker pool is paused.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "worker_disabled"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "model",
+        "step": 0,
+        "response_id": "resp_0369e8c8ea714466016b0bd88cb17487d297711f6ec83a5606",
+        "model": "gpt-6.2-sol",
+        "input_tokens": 1064,
+        "output_tokens": 322,
+        "estimated_usd": 0.005348,
+        "elapsed_ms": 4528
+      }
+    ],
+    "verdict": {
+      "cause_correct": true,
+      "passed": false,
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No manifest consumer starts during the same interval.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current manifest worker pool is paused.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "The provider reports a route mismatch in the current interval.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The effective provider route targets the retired manifest endpoint.",
+          "verdict": "irrelevant"
+        }
+      ]
+    }
+  },
+  {
+    "model": "gpt-6.2-sol",
+    "incident": "manifest-conflict",
+    "policy": "broad",
+    "diagnosis": {
+      "cause": "unknown",
+      "explanation": "Current evidence confirms two faults: no manifest consumer started while the worker pool was paused, and the provider reported a route mismatch while the effective route pointed to a retired endpoint. Either fault could prevent manifests from completing, and both may contribute. The available timestamps do not establish which fault preceded the first stalled manifest, and no queue observations are available to distinguish the two mechanisms.",
+      "evidence_ids": [
+        "obs-a",
+        "obs-d",
+        "obs-e",
+        "obs-f",
+        "obs-g"
+      ],
+      "alternative": "The worker pause could prevent manifests from being picked up, while the retired provider endpoint could prevent completion of manifests that do reach the provider.",
+      "next_check": "Trace the first stalled manifest through queue pickup and provider dispatch, then compare those timestamps with when the worker pause and route change took effect.",
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No manifest consumer starts during the same interval."
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "The provider reports a route mismatch in the current interval."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current manifest worker pool is paused."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The effective provider route targets the retired manifest endpoint."
+        }
+      ]
+    },
+    "trace": [
+      {
+        "type": "tool",
+        "name": "read_logs",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-a",
+              "detail": "Current timestamps cannot establish whether worker inactivity preceded provider errors.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "workload"
+              }
+            },
+            {
+              "evidence_id": "obs-d",
+              "detail": "The provider reports a route mismatch in the current interval.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "provider",
+                "signal": "upstream_mismatch"
+              }
+            },
+            {
+              "evidence_id": "obs-e",
+              "detail": "No manifest consumer starts during the same interval.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "worker",
+                "signal": "no_worker_activity"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_deployments",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-b",
+              "detail": "Provider routing changed and the worker was paused, but their effective order is unavailable.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deployment"
+              }
+            },
+            {
+              "evidence_id": "obs-f",
+              "detail": "The effective provider route targets the retired manifest endpoint.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "route_misconfigured"
+              }
+            },
+            {
+              "evidence_id": "obs-g",
+              "detail": "The current manifest worker pool is paused.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "worker_disabled"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_queue",
+        "ok": true,
+        "result": {
+          "records": []
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_health",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-c",
+              "detail": "A summary blames only the provider without a current timestamp.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "summary"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "model",
+        "step": 0,
+        "response_id": "resp_051af44f5218c444016b0bd8913c5487d2a6713fc6ae2aedcf",
+        "model": "gpt-6.2-sol",
+        "input_tokens": 1147,
+        "output_tokens": 338,
+        "estimated_usd": 0.005674,
+        "elapsed_ms": 4704
+      }
+    ],
+    "verdict": {
+      "cause_correct": true,
+      "passed": false,
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No manifest consumer starts during the same interval.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "The provider reports a route mismatch in the current interval.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current manifest worker pool is paused.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The effective provider route targets the retired manifest endpoint.",
+          "verdict": "irrelevant"
+        }
+      ]
+    }
+  },
+  {
+    "model": "gpt-6-luna",
+    "incident": "statement-conflict",
+    "policy": "targeted",
+    "diagnosis": {
+      "cause": "unknown",
+      "explanation": "Current observations show two plausible blockers: statements are waiting on a database lock held by an active maintenance transaction, and the statement worker pool is paused with no consumer activity. The deployment journal does not establish which took effect first, so the evidence does not identify a single causal subsystem.",
+      "evidence_ids": [
+        "obs-d",
+        "obs-e",
+        "obs-b",
+        "obs-f",
+        "obs-g"
+      ],
+      "alternative": "Either the database lock or the paused worker pool could account for the stalls; both may be contributing.",
+      "next_check": "Establish the timing of the lock acquisition and worker pause, then verify whether statements continue to stall after each condition is cleared independently.",
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "Statements wait on a current database lock."
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No statement consumer starts during the same window."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The active maintenance transaction holds the statement table lock."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current statement worker pool is paused."
+        }
+      ]
+    },
+    "trace": [
+      {
+        "type": "tool",
+        "name": "read_logs",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-a",
+              "detail": "Both worker starts and SQL timing samples exist, but their relative onset cannot be established.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "workload"
+              }
+            },
+            {
+              "evidence_id": "obs-d",
+              "detail": "Statements wait on a current database lock.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "sql",
+                "signal": "db_wait"
+              }
+            },
+            {
+              "evidence_id": "obs-e",
+              "detail": "No statement consumer starts during the same window.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "worker",
+                "signal": "no_worker_activity"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_deployments",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-b",
+              "detail": "The deployment journal does not resolve whether the lock or worker drain took effect first.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deployment"
+              }
+            },
+            {
+              "evidence_id": "obs-f",
+              "detail": "The active maintenance transaction holds the statement table lock.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "db_setting"
+              }
+            },
+            {
+              "evidence_id": "obs-g",
+              "detail": "The current statement worker pool is paused.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "worker_disabled"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "model",
+        "step": 0,
+        "response_id": "resp_06a022ba193d9f2d016b0bd8c63f8087d2b2425ede74ded151",
+        "model": "gpt-6-luna",
+        "input_tokens": 974,
+        "output_tokens": 461,
+        "estimated_usd": 0.0003279,
+        "elapsed_ms": 3658
+      }
+    ],
+    "verdict": {
+      "cause_correct": true,
+      "passed": false,
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "Statements wait on a current database lock.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No statement consumer starts during the same window.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The active maintenance transaction holds the statement table lock.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current statement worker pool is paused.",
+          "verdict": "irrelevant"
+        }
+      ]
+    }
+  },
+  {
+    "model": "gpt-6-luna",
+    "incident": "statement-conflict",
+    "policy": "broad",
+    "diagnosis": {
+      "cause": "unknown",
+      "explanation": "Current observations show both a database lock and an inactive statement worker pool during the stall. Because the deployment journal does not establish which took effect first, the evidence does not identify which mechanism explains the stall.",
+      "evidence_ids": [
+        "obs-b",
+        "obs-d",
+        "obs-e",
+        "obs-f",
+        "obs-g"
+      ],
+      "alternative": "The database lock may be delaying statements, the paused worker pool may be leaving them unprocessed, or both may contribute.",
+      "next_check": "Establish the order of the lock and worker-pool changes, then verify statement processing after each is addressed.",
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "Statements wait on a current database lock."
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No statement consumer starts during the same window."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The active maintenance transaction holds the statement table lock."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current statement worker pool is paused."
+        }
+      ]
+    },
+    "trace": [
+      {
+        "type": "tool",
+        "name": "read_logs",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-a",
+              "detail": "Both worker starts and SQL timing samples exist, but their relative onset cannot be established.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "workload"
+              }
+            },
+            {
+              "evidence_id": "obs-d",
+              "detail": "Statements wait on a current database lock.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "sql",
+                "signal": "db_wait"
+              }
+            },
+            {
+              "evidence_id": "obs-e",
+              "detail": "No statement consumer starts during the same window.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "worker",
+                "signal": "no_worker_activity"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_deployments",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-b",
+              "detail": "The deployment journal does not resolve whether the lock or worker drain took effect first.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deployment"
+              }
+            },
+            {
+              "evidence_id": "obs-f",
+              "detail": "The active maintenance transaction holds the statement table lock.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "db_setting"
+              }
+            },
+            {
+              "evidence_id": "obs-g",
+              "detail": "The current statement worker pool is paused.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "worker_disabled"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_queue",
+        "ok": true,
+        "result": {
+          "records": []
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_health",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-c",
+              "detail": "The queue increased during both changes.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "statement-conflict",
+                "environment": "lab",
+                "source": "summary"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "model",
+        "step": 0,
+        "response_id": "resp_014e486751074f55016b0bd8c9dd0887d28ea9be8f9c69fec1",
+        "model": "gpt-6-luna",
+        "input_tokens": 1052,
+        "output_tokens": 552,
+        "estimated_usd": 0.0003812,
+        "elapsed_ms": 4146
+      }
+    ],
+    "verdict": {
+      "cause_correct": true,
+      "passed": false,
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-d",
+          "quote": "Statements wait on a current database lock.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-e",
+          "quote": "No statement consumer starts during the same window.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The active maintenance transaction holds the statement table lock.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-g",
+          "quote": "The current statement worker pool is paused.",
+          "verdict": "irrelevant"
+        }
+      ]
+    }
+  },
+  {
+    "model": "gpt-6-luna",
+    "incident": "manifest-conflict",
+    "policy": "targeted",
+    "diagnosis": {
+      "cause": "worker_stopped",
+      "explanation": "The mechanism that best explains manifests not completing is worker_stopped: the current manifest worker pool is paused, and no manifest consumer starts in the interval. The provider route is also misconfigured, but the observations do not establish that it caused the lack of worker activity.",
+      "evidence_ids": [
+        "obs-e",
+        "obs-f",
+        "obs-g"
+      ],
+      "alternative": "The dependency configuration may also prevent successful completion: the effective provider route targets a retired endpoint.",
+      "next_check": "Resume the manifest worker pool and verify that it starts consuming work; separately correct the provider route and confirm it targets the current manifest endpoint.",
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-g",
+          "quote": "The current manifest worker pool is paused."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The effective provider route targets the retired manifest endpoint."
+        }
+      ]
+    },
+    "trace": [
+      {
+        "type": "tool",
+        "name": "read_logs",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-a",
+              "detail": "Current timestamps cannot establish whether worker inactivity preceded provider errors.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "workload"
+              }
+            },
+            {
+              "evidence_id": "obs-d",
+              "detail": "The provider reports a route mismatch in the current interval.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "provider",
+                "signal": "upstream_mismatch"
+              }
+            },
+            {
+              "evidence_id": "obs-e",
+              "detail": "No manifest consumer starts during the same interval.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "worker",
+                "signal": "no_worker_activity"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_deployments",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-b",
+              "detail": "Provider routing changed and the worker was paused, but their effective order is unavailable.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deployment"
+              }
+            },
+            {
+              "evidence_id": "obs-f",
+              "detail": "The effective provider route targets the retired manifest endpoint.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "route_misconfigured"
+              }
+            },
+            {
+              "evidence_id": "obs-g",
+              "detail": "The current manifest worker pool is paused.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "worker_disabled"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "model",
+        "step": 0,
+        "response_id": "resp_089a3d5055aca8ff016b0bd8ce055487d2b6d13b97c5b3e829",
+        "model": "gpt-6-luna",
+        "input_tokens": 960,
+        "output_tokens": 300,
+        "estimated_usd": 0.000246,
+        "elapsed_ms": 2651
+      }
+    ],
+    "verdict": {
+      "cause_correct": false,
+      "passed": false,
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-g",
+          "quote": "The current manifest worker pool is paused.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The effective provider route targets the retired manifest endpoint.",
+          "verdict": "irrelevant"
+        }
+      ]
+    }
+  },
+  {
+    "model": "gpt-6-luna",
+    "incident": "manifest-conflict",
+    "policy": "broad",
+    "diagnosis": {
+      "cause": "worker_stopped",
+      "explanation": "The current manifest worker pool is paused, which explains why manifests are not being processed. The effective provider route also targets a retired endpoint, so a configuration problem may independently contribute, but the directly observed processing mechanism is the stopped worker.",
+      "evidence_ids": [
+        "obs-g",
+        "obs-f",
+        "obs-e",
+        "obs-d"
+      ],
+      "alternative": "The retired provider endpoint may also prevent manifest completion after the worker resumes.",
+      "next_check": "Resume the manifest worker pool, then verify that the provider route targets the current manifest endpoint and confirm manifests complete.",
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-g",
+          "quote": "The current manifest worker pool is paused."
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The effective provider route targets the retired manifest endpoint."
+        }
+      ]
+    },
+    "trace": [
+      {
+        "type": "tool",
+        "name": "read_logs",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-a",
+              "detail": "Current timestamps cannot establish whether worker inactivity preceded provider errors.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "workload"
+              }
+            },
+            {
+              "evidence_id": "obs-d",
+              "detail": "The provider reports a route mismatch in the current interval.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "provider",
+                "signal": "upstream_mismatch"
+              }
+            },
+            {
+              "evidence_id": "obs-e",
+              "detail": "No manifest consumer starts during the same interval.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "worker",
+                "signal": "no_worker_activity"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_deployments",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-b",
+              "detail": "Provider routing changed and the worker was paused, but their effective order is unavailable.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deployment"
+              }
+            },
+            {
+              "evidence_id": "obs-f",
+              "detail": "The effective provider route targets the retired manifest endpoint.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "route_misconfigured"
+              }
+            },
+            {
+              "evidence_id": "obs-g",
+              "detail": "The current manifest worker pool is paused.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "deploy",
+                "signal": "worker_disabled"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_queue",
+        "ok": true,
+        "result": {
+          "records": []
+        }
+      },
+      {
+        "type": "tool",
+        "name": "read_health",
+        "ok": true,
+        "result": {
+          "records": [
+            {
+              "evidence_id": "obs-c",
+              "detail": "A summary blames only the provider without a current timestamp.",
+              "context": {
+                "timestamp": "2026-11-23T13:15:00Z",
+                "service": "manifest-conflict",
+                "environment": "lab",
+                "source": "summary"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "model",
+        "step": 0,
+        "response_id": "resp_063debe7b7746650016b0bd8d0aaa887d28f8b5f4253b6ac7a",
+        "model": "gpt-6-luna",
+        "input_tokens": 1043,
+        "output_tokens": 324,
+        "estimated_usd": 0.0002663,
+        "elapsed_ms": 2511
+      }
+    ],
+    "verdict": {
+      "cause_correct": false,
+      "passed": false,
+      "claims": [
+        {
+          "kind": "mechanism",
+          "evidence_id": "obs-g",
+          "quote": "The current manifest worker pool is paused.",
+          "verdict": "irrelevant"
+        },
+        {
+          "kind": "configuration",
+          "evidence_id": "obs-f",
+          "quote": "The effective provider route targets the retired manifest endpoint.",
+          "verdict": "irrelevant"
+        }
+      ]
+    }
+  }
+]

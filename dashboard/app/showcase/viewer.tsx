@@ -3,6 +3,9 @@
 import { useState, useSyncExternalStore } from "react";
 import styles from "./showcase.module.css";
 import SqlReplay from "./sql-replay";
+import ConflictComparison, {
+  type ConflictEvidence,
+} from "./conflict-comparison";
 import HandoffComparison, { type HandoffEvidence } from "./handoff-comparison";
 import LiveEscalation, { type EscalationEvidence } from "./live-escalation";
 import PairedCitations, { type PairedEvidence } from "./paired-citations";
@@ -369,6 +372,7 @@ function BlindComparison({ blind }: { blind: BlindEvaluation }) {
 
 export default function Showcase({
   investigations,
+  conflictEvidence,
   comparison,
   incidents,
   failures,
@@ -380,6 +384,7 @@ export default function Showcase({
   handoff,
 }: {
   investigations: Investigation[];
+  conflictEvidence: ConflictEvidence;
   comparison: Comparison;
   incidents: Incident[];
   failures: Failure[];
@@ -722,6 +727,7 @@ export default function Showcase({
           evidence={pairedCitations}
           comparison={recoveryComparison}
         />
+        <ConflictComparison evidence={conflictEvidence} />
         <LiveEscalation evidence={liveEscalation} />
         <HandoffComparison evidence={handoff} />
         <section

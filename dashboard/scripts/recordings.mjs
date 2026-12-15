@@ -311,6 +311,12 @@ await writeFile(
   resolve("app/showcase/recorded-data.json"),
   JSON.stringify({
     investigations: runs,
+    conflictEvidence: {
+      replay: await readCapture("assurance/conflict-followthrough/replay.json"),
+      benchmarks: await readCapture(
+        "assurance/conflict-followthrough/benchmarks.json",
+      ),
+    },
     comparison,
     incidents,
     failures,
