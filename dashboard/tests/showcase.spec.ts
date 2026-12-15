@@ -413,6 +413,20 @@ test("the live escalation report and traces are served as static evidence", asyn
   await expect(
     section.locator("li").filter({ hasText: /expected\s+unknown/ }),
   ).toHaveCount(3);
+  const decision = section.getByLabel("Recorded escalation decision");
+  await expect(decision).toContainText("Escalated to Sol");
+  await expect(decision).toContainText("worker_disabled");
+  await expect(decision).toContainText("Suggested read: read_deployments");
+  await decision.getByText("Inspect Luna’s recorded reads").click();
+  await expect(decision.locator("ol")).toContainText("obs-a");
+  const incident = section.getByLabel("Escalation incident", { exact: true });
+  await incident.selectOption("statement-conflict");
+  await expect(decision).toContainText(
+    "Conflicting causes: db_latency, worker_stopped",
+  );
+  await incident.selectOption("billing-lock");
+  await expect(decision).toContainText("Stopped after Luna");
+  await expect(decision).toContainText("confirmed");
   const href = await section
     .getByRole("link", { name: "Complete trial traces" })
     .getAttribute("href");

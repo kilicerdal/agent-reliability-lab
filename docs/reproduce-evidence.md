@@ -57,3 +57,9 @@ See [reliability follow-through](reliability-follow-through.md) for the twenty-i
 Run `python -m backend.reliability.window_read_challenge` to regenerate the [scripted tool replay](../evidence/assurance/window-read-challenge/replay.json). The order-delay timeline records the early database lock, an evidence gap, and the later worker stoppage. Later reads retain earlier observations, so the report shows which records the incident window excludes from citations.
 
 The four matched read cases share the initial workload observation. The queue read can supply a missing lock record or reveal a competing cause. The health read adds an unrelated cache observation in the noise case. The replay measures cause accuracy and tool read count with no model calls. It does not estimate live model latency or cost.
+
+### Escalation decisions and recovery sequences
+
+The recorded viewer’s escalation incident selector shows Luna’s confidence, competing causes, missing corroboration, proposed follow-up, and tool reads. A proposed read is shown separately from any follow-up that actually ran. Use the complete trace download to inspect the raw observations.
+
+Run `python -m pytest -q backend/tests/test_agent.py` to exercise scripted recovery sequences without an API key. The tests cover stale and partial records returned after a successful retry, a subsequent independent read, and exhaustion of the retry allowance after two consecutive retryable timeouts on the same tool and arguments.

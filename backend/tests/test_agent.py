@@ -178,3 +178,125 @@ def test_live_runner_defaults_to_cause_contract_and_keeps_archived_captures_sepa
         == result
     )
     assert not (tmp_path / "evidence").exists()
+
+
+@pytest.mark.parametrize("retry_kind", ["stale", "partial"])
+def test_recovery_requires_current_complete_evidence_after_timeout(
+    tmp_path, retry_kind
+):
+    from backend.reliability.blind_intake import Incident, dispatch_observations
+    from backend.reliability.incident_quality import current_records, evidence_decision
+    from backend.reliability.window_read_challenge import DB_LOCK, DB_WAIT, QUEUE_LOCK
+
+    logs = DB_WAIT
+    if retry_kind == "stale":
+        logs = DB_WAIT.model_copy(
+            update={
+                "context": DB_WAIT.context.model_copy(
+                    update={"timestamp": DB_WAIT.context.timestamp.replace(year=2025)}
+                )
+            }
+        )
+    # The alternative source returns current mechanism and configuration records.
+    current_db_wait = DB_WAIT.model_copy(update={"evidence_id": "queue-db-wait"})
+    case = Incident(
+        id="order-delay",
+        alert="Orders are delayed.",
+        tools={
+            "read_logs": [logs],
+            "read_deployments": [DB_LOCK],
+            "read_queue": [current_db_wait, QUEUE_LOCK],
+        },
+        window={
+            "start": "2026-12-14T09:00:00Z",
+            "end": "2026-12-14T09:10:00Z",
+            "service": "orders",
+            "environment": "lab",
+        },
+    )
+    calls = []
+
+    def dispatch(name, args):
+        calls.append(name)
+        if len(calls) == 1:
+            return {"error": "timeout", "retryable": True}
+        result = dispatch_observations(case, name, args)
+        if retry_kind == "partial" and name == "read_logs":
+            result["partial"] = True
+        return result
+
+    def followup(initial, trace):
+        scoped = current_records(case, trace)
+        assert (
+            initial.cause
+            == evidence_decision(case, records=scoped)["cause"]
+            == "unknown"
+        )
+        assert ("db-wait" in scoped) is (retry_kind == "partial")
+        return "read_queue"
+
+    final = json.loads(answer())
+    final["cause"] = "db_latency"
+    final["evidence_ids"] = ["queue-db-wait", "queue-lock"]
+    provider = Responses(
+        [
+            response([tool()]),
+            response([tool()]),
+            response([], answer()),
+            response([tool("read_queue")]),
+            response([], json.dumps(final)),
+        ]
+    )
+    diagnosis, trace, _ = investigate_reliability(
+        case.alert,
+        dispatch,
+        SimpleNamespace(responses=provider),
+        Budget(tmp_path / "budget.db"),
+        improved=True,
+        trace=[],
+        followup=followup,
+    )
+    assert calls == ["read_logs", "read_logs", "read_queue"]
+    assert provider.payloads[3]["tool_choice"]["name"] == "read_queue"
+    scoped = current_records(case, trace)
+    assert (
+        diagnosis.cause
+        == evidence_decision(case, records=scoped)["cause"]
+        == "db_latency"
+    )
+    assert set(diagnosis.evidence_ids) <= scoped.keys()
+
+
+def test_repeated_tool_timeout_blocks_third_dispatch_and_allows_other_source(tmp_path):
+    calls = []
+
+    def dispatch(name, args):
+        calls.append((name, args))
+        if name == "read_logs":
+            return {"error": "timeout", "retryable": True}
+        return {
+            "records": [{"evidence_id": "obs-1", "detail": "Queue status is unknown."}]
+        }
+
+    provider = Responses(
+        [
+            response([tool()]),
+            response([tool()]),
+            response([tool()]),
+            response([tool("read_queue")]),
+            response([], answer()),
+        ]
+    )
+    diagnosis, trace, _ = investigate_reliability(
+        "Orders are delayed.",
+        dispatch,
+        SimpleNamespace(responses=provider),
+        Budget(tmp_path / "budget.db"),
+        improved=True,
+        trace=[],
+    )
+    assert calls == [("read_logs", {}), ("read_logs", {}), ("read_queue", {})]
+    blocked = [event for event in trace if event["type"] == "tool"][2]
+    assert blocked["result"] == {"error": "retry_limit_reached", "retryable": False}
+    assert not blocked["ok"]
+    assert diagnosis.cause == "unknown"

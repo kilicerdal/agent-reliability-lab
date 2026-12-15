@@ -246,6 +246,37 @@ const recoveryComparison = {
 };
 const readCapture = async (name) =>
   JSON.parse(await readFile(join(evidence, name), "utf8"));
+const escalationDecisions = (
+  await readFile(join(evidence, "assurance/live-escalation/runs.jsonl"), "utf8")
+)
+  .trim()
+  .split("\n")
+  .map((line) => {
+    const { incident, luna, fallback } = JSON.parse(line);
+    const quality = luna.evidence_quality;
+    const assessment = quality.diagnosis;
+    const handoff = assessment?.handoff;
+    return {
+      incident,
+      escalated: fallback !== null,
+      confidence: assessment?.confidence ?? null,
+      missingSignals: Object.entries(handoff?.missing_signals ?? {}).map(
+        ([cause, signals]) => ({ cause, signals }),
+      ),
+      conflictingCauses: handoff?.conflicting_causes ?? [],
+      suggestedRead: handoff?.next_tool ?? null,
+      actualFollowup: quality.followup_tool ?? null,
+      observations: luna.trace
+        .filter((event) => event.type === "tool")
+        .map((event) => ({
+          tool: event.name,
+          error: event.result.error ?? null,
+          evidenceIds: (event.result.records ?? []).map(
+            (record) => record.evidence_id,
+          ),
+        })),
+    };
+  });
 const blindCitation = await readCapture(
   "assurance/citation-review-blind/summary.json",
 );
@@ -325,6 +356,9 @@ await writeFile(
     recoveryComparison,
     pairedCitations,
     handoff: await readCapture("assurance/evidence-handoff/summary.json"),
-    liveEscalation: await readCapture("assurance/live-escalation/summary.json"),
+    liveEscalation: {
+      ...(await readCapture("assurance/live-escalation/summary.json")),
+      decisions: escalationDecisions,
+    },
   }),
 );
