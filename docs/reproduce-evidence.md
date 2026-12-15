@@ -66,10 +66,14 @@ Run `python -m pytest -q backend/tests/test_agent.py` to exercise scripted recov
 
 ### Verify the comparison manifest
 
-Run `python -m backend.reliability.evidence_manifest` before regrading. The [comparison manifest](../evidence/comparison-manifest.json) lists offline commands and SHA-256 digests for fourteen comparisons, including their checked-in traces, inputs, and grader files. It identifies the files used for reproduction at this checkout. Historical capture manifests retain their original run metadata. CI verifies the inventory and digests before running the existing graders.
+Run `python -m backend.reliability.evidence_manifest` before regrading. The [comparison manifest](../evidence/comparison-manifest.json) lists offline commands and SHA-256 digests for fifteen comparisons, including their checked-in traces, inputs, and grader files. It identifies the files used for reproduction at this checkout. Historical capture manifests retain their original run metadata. CI verifies the inventory and digests before running the existing graders.
 
 When intentionally updating a covered input, report, or grader, review the diff and regenerate the manifest with `python -m backend.reliability.evidence_manifest --generate > evidence/comparison-manifest.json`.
 
 ### Conflict guard and controls
 
 Run `python -m backend.reliability.conflict_replay --with-controls` to regrade eight recorded conflict trials and sixteen known-cause or healthy controls. The gate requires all eight revised conflict trials to pass citation support and the explanation audit, and all sixteen control diagnoses to remain unchanged and supported. CI exercises the same command through its regression tests. Omit `--with-controls` to regenerate only the public conflict replay.
+
+### Conflict challenge matrix
+
+Run `python -m backend.reliability.conflict_challenge` to regenerate the [54-case report](../evidence/assurance/conflict-challenge/summary.json). The suite pairs three fault types in both orders and tests nine conditions, including out-of-window evidence, cross-service and cross-environment records, an observation attached to the wrong tool, and a competing mechanism discovered on the third read. Expected guard outcomes are specified in the fixtures. This scripted benchmark measures the evidence guard with zero model calls.
