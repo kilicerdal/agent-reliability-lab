@@ -27,6 +27,20 @@ type Trial = {
   estimated_usd: number;
 };
 export type EscalationEvidence = {
+  decisions: {
+    incident: string;
+    escalated: boolean;
+    confidence: string | null;
+    missingSignals: Record<string, string[]>;
+    conflictingCauses: string[];
+    suggestedRead: string | null;
+    actualFollowup: string | null;
+    observations: {
+      tool: string;
+      error: string | null;
+      evidenceIds: string[];
+    }[];
+  }[];
   policies: Record<Policy, Summary>;
   trials: Record<Policy, Trial[]>;
   checks: Record<string, boolean>;
@@ -53,6 +67,9 @@ export default function LiveEscalation({
   evidence: EscalationEvidence;
 }) {
   const [selected, select] = useState(evidence.trials.luna[0].incident);
+  const decision = evidence.decisions.find(
+    (trial) => trial.incident === selected,
+  );
   return (
     <section
       id="live-escalation"
@@ -140,6 +157,50 @@ export default function LiveEscalation({
             <option key={row.incident}>{row.incident}</option>
           ))}
         </select>
+        {decision && (
+          <div aria-label="Recorded escalation decision">
+            <p>
+              <strong>
+                {decision.escalated ? "Escalated to Sol" : "Stopped after Luna"}
+              </strong>
+              {" · "}Luna confidence:{" "}
+              {decision.confidence ?? "assessment unavailable"}
+            </p>
+            {decision.conflictingCauses.length > 0 && (
+              <p>Conflicting causes: {decision.conflictingCauses.join(", ")}</p>
+            )}
+            {Object.entries(decision.missingSignals).map(([cause, signals]) => (
+              <p key={cause}>
+                Missing for <code>{cause}</code>: {signals.join(", ")}
+              </p>
+            ))}
+            {decision.suggestedRead && (
+              <p>
+                Suggested read: <code>{decision.suggestedRead}</code>
+              </p>
+            )}
+            {decision.actualFollowup && (
+              <p>
+                Follow-up performed: <code>{decision.actualFollowup}</code>
+              </p>
+            )}
+            <details>
+              <summary>Inspect Luna’s recorded reads</summary>
+              <ol>
+                {decision.observations.map(
+                  ({ tool, error, evidenceIds }, index) => (
+                    <li key={index}>
+                      <code>{tool}</code>
+                      {" · "}
+                      {error ??
+                        (evidenceIds.join(", ") || "No records returned")}
+                    </li>
+                  ),
+                )}
+              </ol>
+            </details>
+          </div>
+        )}
         <ul>
           {policies.map((policy) => {
             const row = evidence.trials[policy].find(

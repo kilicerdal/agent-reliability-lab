@@ -48,6 +48,7 @@ def investigate(
     messages = [{"role": "user", "content": alert}]
     start = time.monotonic()
     total = 0
+    consecutive_timeouts = {}
     forced_tool = None
     for step in range(max_requests):
         if deadline is not None and time.monotonic() >= deadline:
@@ -123,8 +124,21 @@ def investigate(
         for call in calls:
             try:
                 args = json.loads(call.arguments)
-                result = dispatch(call.name, args)
-                ok = True
+                key = (call.name, json.dumps(args, sort_keys=True))
+                if improved and consecutive_timeouts.get(key, 0) >= 2:
+                    result = {"error": "retry_limit_reached", "retryable": False}
+                    ok = False
+                else:
+                    result = dispatch(call.name, args)
+                    ok = True
+                    if (
+                        improved
+                        and result.get("error") == "timeout"
+                        and result.get("retryable") is True
+                    ):
+                        consecutive_timeouts[key] = consecutive_timeouts.get(key, 0) + 1
+                    else:
+                        consecutive_timeouts.pop(key, None)
             except (ValueError, TypeError):
                 result = {"error": "Tool or arguments denied"}
                 ok = False
