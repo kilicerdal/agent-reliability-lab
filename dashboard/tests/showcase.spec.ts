@@ -306,10 +306,11 @@ test("the export includes the complete downloadable evidence", async ({
     .evaluateAll((elements) =>
       elements.map((element) => element.getAttribute("href")!),
     );
-  expect(links).toHaveLength(10);
+  expect(links).toHaveLength(11);
   const responses = await Promise.all(links.map((link) => request.get(link)));
   expect(responses.every((response) => response.ok())).toBe(true);
   const [
+    manifestText,
     v1,
     scorecard,
     v2,
@@ -321,6 +322,13 @@ test("the export includes the complete downloadable evidence", async ({
     recoveryTraces,
     scopedApproval,
   ] = await Promise.all(responses.map((response) => response.text()));
+  const manifest = JSON.parse(manifestText);
+  expect(manifest.version).toBe(1);
+  expect(
+    manifest.comparisons["conflict-followthrough"].sha256[
+      "evidence/assurance/conflict-followthrough/replay.json"
+    ],
+  ).toMatch(/^[a-f0-9]{64}$/);
   expect(JSON.parse(v1)).toHaveLength(4);
   expect(JSON.parse(scorecard).arms.recovery.all.strict_pass).toBe(23);
   expect(v2.trim().split("\n")).toHaveLength(48);

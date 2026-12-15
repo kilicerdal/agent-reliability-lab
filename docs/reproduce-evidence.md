@@ -70,6 +70,16 @@ Run `python -m backend.reliability.evidence_manifest` before regrading. The [com
 
 When intentionally updating a covered input, report, or grader, review the diff and regenerate the manifest with `python -m backend.reliability.evidence_manifest --generate > evidence/comparison-manifest.json`.
 
+### Run the full release audit
+
+```sh
+python -m backend.reliability.release_audit --output release-audit.json
+```
+
+The audit verifies the manifest first and then runs every registered offline comparison. It checks regenerated JSON against the committed report when the grader emits one, and records pass or fail separately for every comparison. The command exits with status 1 on a digest mismatch, grader failure, timeout, or changed result. Choose a new output path for each run. Without `--output`, the command writes JSON to stdout.
+
+GitHub Actions uploads the same report as the `release-evidence-audit` artifact, including when a check fails. The static viewer offers the comparison manifest for download alongside the recorded evidence.
+
 ### Conflict guard and controls
 
 Run `python -m backend.reliability.conflict_replay --with-controls` to regrade eight recorded conflict trials and sixteen known-cause or healthy controls. The gate requires all eight revised conflict trials to pass citation support and the explanation audit, and all sixteen control diagnoses to remain unchanged and supported. CI exercises the same command through its regression tests. Omit `--with-controls` to regenerate only the public conflict replay.
