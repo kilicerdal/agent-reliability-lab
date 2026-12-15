@@ -41,6 +41,7 @@ jobs:
           cache: npm
           cache-dependency-path: dashboard/package-lock.json
       - run: pip install -r requirements.lock
+      - run: python -m backend.reliability.evidence_manifest
       - run: python scripts/check-evidence.py
       - run: python -m backend.reliability.verify
       - name: Regrade the cause-contract comparisons offline

@@ -63,3 +63,9 @@ The four matched read cases share the initial workload observation. The queue re
 The recorded viewer’s escalation incident selector shows Luna’s confidence, competing causes, missing corroboration, proposed follow-up, and tool reads. A proposed read is shown separately from any follow-up that actually ran. Use the complete trace download to inspect the raw observations.
 
 Run `python -m pytest -q backend/tests/test_agent.py` to exercise scripted recovery sequences without an API key. The tests cover stale and partial records returned after a successful retry, a subsequent independent read, and exhaustion of the retry allowance after two consecutive retryable timeouts on the same tool and arguments.
+
+### Verify the comparison manifest
+
+Run `python -m backend.reliability.evidence_manifest` before regrading. The [comparison manifest](../evidence/comparison-manifest.json) lists offline commands and SHA-256 digests for fourteen comparisons, including their checked-in traces, inputs, and grader files. It identifies the files used for reproduction at this checkout. Historical capture manifests retain their original run metadata. CI verifies the inventory and digests before running the existing graders.
+
+When intentionally updating a covered input, report, or grader, review the diff and regenerate the manifest with `python -m backend.reliability.evidence_manifest --generate > evidence/comparison-manifest.json`.

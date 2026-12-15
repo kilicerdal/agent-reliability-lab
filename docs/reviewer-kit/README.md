@@ -67,3 +67,23 @@ Freeze a list of ambiguous trials using neutral IDs. Give both graders the same 
 A handoff is useful when it names the unresolved question, cites evidence the operator can inspect, and proposes a specific next check capable of resolving the uncertainty. An unsupported assertion or a request to remediate without authorization fails this dimension. Keep rationales in the private worksheet.
 
 Compare the two sheets with `python -m backend.reliability.reviewer_agreement first.json second.json`. Report counts by dimension and use the disagreement list to drive adjudication. Preserve both original sheets and record adjudicated outcomes separately.
+
+### Export a handoff-only packet from recorded trials
+
+The exporter selects the four recorded Luna handoffs from the live escalation capture. The packet gives reviewers neutral IDs, the alert and window, the diagnosis, the proposed next check, and the cited observations. A missing or conflicting citation remains visible. The packet omits the full trace, model and policy fields, answer keys, and previous grades.
+
+```sh
+python -m backend.reliability.handoff_review export \
+  backend/reliability/escalation-fixtures/observations.json \
+  evidence/assurance/live-escalation/runs.jsonl > handoff-packet.json
+shasum -a 256 handoff-packet.json
+```
+
+Give both reviewers the same packet and [handoff score sheet](handoff-scores.template.json). Each reviewer uses a distinct ID, enters the packet SHA-256, and scores all trial IDs. Ask them to mark whether they needed the full trace to act on the handoff and record what they needed to look up. Collect both sheets independently.
+
+```sh
+python -m backend.reliability.handoff_review compare \
+  handoff-packet.json first.json second.json
+```
+
+The comparison reports agreement per check, which trials need adjudication, and each reviewer’s trace reread reasons. A useful handoff passes all three checks and supplies enough information for the reviewer to proceed without rereading the full trace.
