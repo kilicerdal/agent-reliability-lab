@@ -16,6 +16,7 @@ from backend.lab.tools import NAMES
 from .agent import investigate
 from .assurance import ClaimCitation, SupportedDiagnosis, grade_claims
 from .blind_intake import incident_dispatch, load_suite
+from .conflict_resolution import resolve_conflict
 from .recovery_benchmark import CITATION_INSTRUCTIONS, RATES
 
 INSTRUCTIONS = (
@@ -25,7 +26,7 @@ INSTRUCTIONS = (
 ) + CITATION_INSTRUCTIONS
 
 
-def run(client, cases, answers, log, *, expanded=False):
+def run(client, cases, answers, log, *, expanded=False, resolve_conflicts=False):
     for model, case, policy in product(RATES, cases, ("stop", "targeted", "broad")):
         dispatch = incident_dispatch(case)
         workload = case.tools["read_logs"][0]
@@ -89,6 +90,8 @@ def run(client, cases, answers, log, *, expanded=False):
                 model=model,
                 max_requests=1,
             )
+        if extra and resolve_conflicts:
+            revised = resolve_conflict(case, revised, trace)
         answer = answers[case.id]
         verdict = grade_claims(revised, answer.cause, trace, answer.judgments)
         row = {
@@ -151,6 +154,7 @@ def main():
         type=Path,
         help="Use all incidents in this observations/answers directory",
     )
+    parser.add_argument("--resolve-conflicts", action="store_true")
     args = parser.parse_args()
     fixtures = args.fixtures or Path(__file__).with_name("quality-fixtures")
     cases, answers, manifest = load_suite(
@@ -200,6 +204,7 @@ def main():
             answers,
             log,
             expanded=args.fixtures is not None,
+            resolve_conflicts=args.resolve_conflicts,
         )
 
 

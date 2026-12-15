@@ -241,6 +241,27 @@ test("V1 investigation, V2 failure, and V3 replay use static evidence", async ({
     ),
   ).toBe(true);
   expect(errors).toEqual([]);
+  const conflicts = page.locator("#conflict-replay");
+  const conflictTable = conflicts.getByRole("table", {
+    name: "Conflict replay before and after the guard",
+  });
+  await expect(
+    conflictTable.getByRole("row", { name: /Supported diagnosis/ }),
+  ).toContainText("0/8");
+  await expect(
+    conflictTable.getByRole("row", { name: /Supported diagnosis/ }),
+  ).toContainText("8/8");
+  const manifest = conflicts
+    .locator("details")
+    .filter({ hasText: "manifest-conflict · gpt-6-luna · broad" });
+  await manifest.locator("summary").click();
+  await expect(
+    manifest.getByRole("heading", { name: "Recorded cause · worker_stopped" }),
+  ).toBeVisible();
+  await expect(
+    manifest.getByRole("heading", { name: "Revised cause · unknown" }),
+  ).toBeVisible();
+
   expect(unexpected).toEqual([]);
 });
 
