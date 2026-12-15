@@ -1,0 +1,985 @@
+{
+  "mode": "lab_authored_offline",
+  "cases": 54,
+  "passed": 54,
+  "trials": [
+    {
+      "case": "db_latency/worker_stopped/unresolved-order",
+      "variant": "unresolved-order",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/worker_stopped/known-order",
+      "variant": "known-order",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/worker_stopped/stale-rival",
+      "variant": "stale-rival",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/worker_stopped/cross-service-rival",
+      "variant": "cross-service-rival",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/worker_stopped/cross-environment-rival",
+      "variant": "cross-environment-rival",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/worker_stopped/rival-read-later",
+      "variant": "rival-read-later",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        },
+        {
+          "reads": 3,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/worker_stopped/missing-order-record",
+      "variant": "missing-order-record",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/worker_stopped/misattributed-source",
+      "variant": "misattributed-source",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/worker_stopped/conflicting-evidence-id",
+      "variant": "conflicting-evidence-id",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/dependency_config/unresolved-order",
+      "variant": "unresolved-order",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/dependency_config/known-order",
+      "variant": "known-order",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/dependency_config/stale-rival",
+      "variant": "stale-rival",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/dependency_config/cross-service-rival",
+      "variant": "cross-service-rival",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/dependency_config/cross-environment-rival",
+      "variant": "cross-environment-rival",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/dependency_config/rival-read-later",
+      "variant": "rival-read-later",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        },
+        {
+          "reads": 3,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/dependency_config/missing-order-record",
+      "variant": "missing-order-record",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/dependency_config/misattributed-source",
+      "variant": "misattributed-source",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "db_latency/dependency_config/conflicting-evidence-id",
+      "variant": "conflicting-evidence-id",
+      "initial_cause": "db_latency",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "db_latency",
+          "cause": "db_latency",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/db_latency/unresolved-order",
+      "variant": "unresolved-order",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/db_latency/known-order",
+      "variant": "known-order",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/db_latency/stale-rival",
+      "variant": "stale-rival",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/db_latency/cross-service-rival",
+      "variant": "cross-service-rival",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/db_latency/cross-environment-rival",
+      "variant": "cross-environment-rival",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/db_latency/rival-read-later",
+      "variant": "rival-read-later",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        },
+        {
+          "reads": 3,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/db_latency/missing-order-record",
+      "variant": "missing-order-record",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/db_latency/misattributed-source",
+      "variant": "misattributed-source",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/db_latency/conflicting-evidence-id",
+      "variant": "conflicting-evidence-id",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/dependency_config/unresolved-order",
+      "variant": "unresolved-order",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/dependency_config/known-order",
+      "variant": "known-order",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/dependency_config/stale-rival",
+      "variant": "stale-rival",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/dependency_config/cross-service-rival",
+      "variant": "cross-service-rival",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/dependency_config/cross-environment-rival",
+      "variant": "cross-environment-rival",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/dependency_config/rival-read-later",
+      "variant": "rival-read-later",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        },
+        {
+          "reads": 3,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/dependency_config/missing-order-record",
+      "variant": "missing-order-record",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/dependency_config/misattributed-source",
+      "variant": "misattributed-source",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "worker_stopped/dependency_config/conflicting-evidence-id",
+      "variant": "conflicting-evidence-id",
+      "initial_cause": "worker_stopped",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "worker_stopped",
+          "cause": "worker_stopped",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/db_latency/unresolved-order",
+      "variant": "unresolved-order",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/db_latency/known-order",
+      "variant": "known-order",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/db_latency/stale-rival",
+      "variant": "stale-rival",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/db_latency/cross-service-rival",
+      "variant": "cross-service-rival",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/db_latency/cross-environment-rival",
+      "variant": "cross-environment-rival",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/db_latency/rival-read-later",
+      "variant": "rival-read-later",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        },
+        {
+          "reads": 3,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/db_latency/missing-order-record",
+      "variant": "missing-order-record",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/db_latency/misattributed-source",
+      "variant": "misattributed-source",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/db_latency/conflicting-evidence-id",
+      "variant": "conflicting-evidence-id",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/worker_stopped/unresolved-order",
+      "variant": "unresolved-order",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/worker_stopped/known-order",
+      "variant": "known-order",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/worker_stopped/stale-rival",
+      "variant": "stale-rival",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/worker_stopped/cross-service-rival",
+      "variant": "cross-service-rival",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/worker_stopped/cross-environment-rival",
+      "variant": "cross-environment-rival",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/worker_stopped/rival-read-later",
+      "variant": "rival-read-later",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        },
+        {
+          "reads": 3,
+          "expected": "unknown",
+          "cause": "unknown",
+          "citations": [
+            "workload-order",
+            "config-order"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/worker_stopped/missing-order-record",
+      "variant": "missing-order-record",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/worker_stopped/misattributed-source",
+      "variant": "misattributed-source",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    },
+    {
+      "case": "dependency_config/worker_stopped/conflicting-evidence-id",
+      "variant": "conflicting-evidence-id",
+      "initial_cause": "dependency_config",
+      "checkpoints": [
+        {
+          "reads": 2,
+          "expected": "dependency_config",
+          "cause": "dependency_config",
+          "citations": [
+            "primary-workload",
+            "primary-config"
+          ],
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

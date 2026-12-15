@@ -27,6 +27,21 @@ type Handoff = {
   estimated_fresh_usd: number;
 };
 export type ConflictEvidence = {
+  challenge: {
+    cases: number;
+    passed: number;
+    trials: {
+      case: string;
+      variant: string;
+      initial_cause: string;
+      checkpoints: {
+        reads: number;
+        expected: string;
+        cause: string;
+        passed: boolean;
+      }[];
+    }[];
+  };
   replay: Trial[];
   benchmarks: {
     repeat: Record<string, Repeat>;
@@ -44,7 +59,7 @@ export default function ConflictComparison({
 }: {
   evidence: ConflictEvidence;
 }) {
-  const { replay, benchmarks } = evidence;
+  const { replay, benchmarks, challenge } = evidence;
   return (
     <section
       id="conflict-replay"
@@ -137,6 +152,44 @@ export default function ConflictComparison({
             </p>
           </details>
         ))}
+      </div>
+      <div className={styles.panel} id="conflict-challenge">
+        <h3>Conflict guard challenge suite</h3>
+        <p>
+          {challenge.passed}/{challenge.cases} lab-authored cases passed offline
+          across ordered pairs of database, worker, and dependency faults.
+        </p>
+        {[...new Set(challenge.trials.map((trial) => trial.variant))].map(
+          (variant) => {
+            const trials = challenge.trials.filter(
+              (trial) => trial.variant === variant,
+            );
+            return (
+              <details key={variant}>
+                <summary>
+                  {variant.replaceAll("-", " ")} ·{" "}
+                  {
+                    trials.filter((trial) =>
+                      trial.checkpoints.every((step) => step.passed),
+                    ).length
+                  }
+                  /{trials.length}
+                </summary>
+                <ul>
+                  {trials.map((trial) => (
+                    <li key={trial.case}>
+                      {trial.case.split("/").slice(0, 2).join(" + ")}
+                      {" · "}
+                      {trial.checkpoints
+                        .map((step) => `${step.reads} reads: ${step.cause}`)
+                        .join(" → ")}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            );
+          },
+        )}
       </div>
       <div className={styles.panel} id="followthrough-benchmarks">
         <h3>Follow-up model benchmarks</h3>

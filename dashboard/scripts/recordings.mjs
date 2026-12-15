@@ -344,6 +344,7 @@ await writeFile(
   JSON.stringify({
     investigations: runs,
     conflictEvidence: {
+      challenge: await readCapture("assurance/conflict-challenge/summary.json"),
       replay: await readCapture("assurance/conflict-followthrough/replay.json"),
       benchmarks: await readCapture(
         "assurance/conflict-followthrough/benchmarks.json",

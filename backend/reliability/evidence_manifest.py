@@ -80,9 +80,9 @@ COMPARISONS = {
     "conflict-followthrough": entry(
         ASSURANCE + "conflict-followthrough",
         ("before.json", "replay.json"),
-        ESCALATION_INPUTS[:2],
+        (*ESCALATION_INPUTS[:2], ASSURANCE + "live-escalation/runs.jsonl"),
         ("conflict_replay", "conflict_resolution", "explanation_audit"),
-        "python -m backend.reliability.conflict_replay",
+        "python -m backend.reliability.conflict_replay --with-controls",
     ),
     "window-read-challenge": entry(
         ASSURANCE + "window-read-challenge",
@@ -135,6 +135,15 @@ COMPARISONS["selective-stress"] = entry(
     ),
     ("quality_report", "recovery_benchmark"),
     "python -m backend.reliability.quality_report evidence/assurance/selective-stress",
+)
+
+
+COMPARISONS["conflict-challenge-matrix"] = entry(
+    ASSURANCE + "conflict-challenge",
+    ("summary.json",),
+    (),
+    ("conflict_challenge", "conflict_resolution", "window_read_challenge"),
+    "python -m backend.reliability.conflict_challenge",
 )
 
 
