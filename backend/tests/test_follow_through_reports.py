@@ -22,7 +22,9 @@ def test_recorded_escalation_replay_uses_the_same_starts():
         assert totals["cause_correct"] == totals["citation_supported"] == 12
 
 
-def test_release_report_keeps_lost_passes_visible_when_net_is_zero():
+def test_release_report_keeps_lost_passes_visible_when_net_is_zero(
+    monkeypatch, capsys, tmp_path
+):
     def trials(flags):
         return [
             {
@@ -42,6 +44,30 @@ def test_release_report_keeps_lost_passes_visible_when_net_is_zero():
     assert [row["incident"] for row in result["gained_passes"]] == ["b"]
     with pytest.raises(ValueError, match="same trial keys"):
         release_diff(before, after[:1], "candidate")
+
+    for name, rows in (("previous", before), ("current", after)):
+        folder = tmp_path / name
+        folder.mkdir()
+        (folder / "runs.jsonl").write_text(
+            "".join(json.dumps(row) + "\n" for row in rows)
+        )
+    monkeypatch.setattr("backend.reliability.release_diff.verify", lambda *_: None)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "release_diff",
+            str(tmp_path / "previous"),
+            str(tmp_path / "current"),
+            "--fixtures",
+            str(tmp_path / "fixtures.json"),
+            "--arm",
+            "candidate",
+            "--fail-on-regression",
+        ],
+    )
+    assert release_diff_main() == 1
+    assert json.loads(capsys.readouterr().out) == result
 
 
 def test_reviewer_agreement_reports_trial_and_dimension():

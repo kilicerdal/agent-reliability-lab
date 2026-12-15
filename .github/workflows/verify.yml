@@ -49,6 +49,19 @@ jobs:
           python -m backend.reliability.verify --fixtures backend/reliability/mixed-signals.json --evidence evidence/cause-contract-mixed
           python -m backend.reliability.paired_report --fixtures backend/reliability/blind-cause-fixtures.json --evidence evidence/cause-contract-blind --output "${RUNNER_TEMP}/blind-paired.json"
           cmp "${RUNNER_TEMP}/blind-paired.json" evidence/cause-contract-blind/paired.json
+      - name: Gate blind cause-contract regressions against the PR base
+        if: github.event_name == 'pull_request'
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$PR_BASE_SHA"
+          baseline="$RUNNER_TEMP/cause-contract-base"
+          mkdir -p "$baseline"
+          for file in summary.json runs.jsonl; do
+            git show "$PR_BASE_SHA:evidence/cause-contract-blind/$file" > "$baseline/$file"
+          done
+          python -m backend.reliability.release_diff "$baseline" evidence/cause-contract-blind \
+            --fixtures backend/reliability/blind-cause-fixtures.json --fail-on-regression
       - run: python -m backend.controls.verify
       - run: python -m backend.reliability.verify_recovery evidence/assurance/live-recovery
       - name: Regrade the citation review comparisons offline
