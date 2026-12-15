@@ -51,3 +51,9 @@ The report shows each lost pass before gains and rejects incomplete or mismatche
 Add `--fail-on-regression` to return status 1 when any trial loses a pass. Pull request CI uses this gate to compare the blind cause-contract capture against the PR base.
 
 See [reliability follow-through](reliability-follow-through.md) for the twenty-item status and reproduction commands.
+
+### Changing incident windows and read breadth
+
+Run `python -m backend.reliability.window_read_challenge` to regenerate the [scripted tool replay](../evidence/assurance/window-read-challenge/replay.json). The order-delay timeline records the early database lock, an evidence gap, and the later worker stoppage. Later reads retain earlier observations, so the report shows which records the incident window excludes from citations.
+
+The four matched read cases share the initial workload observation. The queue read can supply a missing lock record or reveal a competing cause. The health read adds an unrelated cache observation in the noise case. The replay measures cause accuracy and tool read count with no model calls. It does not estimate live model latency or cost.
