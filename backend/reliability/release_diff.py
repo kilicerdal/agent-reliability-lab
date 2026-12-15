@@ -50,6 +50,11 @@ def main():
     parser.add_argument("current", type=Path)
     parser.add_argument("--fixtures", required=True, type=Path)
     parser.add_argument("--arm", default="cause-contract")
+    parser.add_argument(
+        "--fail-on-regression",
+        action="store_true",
+        help="Exit with status 1 when any previously passing trial fails",
+    )
     args = parser.parse_args()
     captures = []
     for folder in (args.previous, args.current):
@@ -60,8 +65,10 @@ def main():
                 for line in (folder / "runs.jsonl").read_text().splitlines()
             ]
         )
-    print(json.dumps(compare(*captures, args.arm), indent=2))
+    report = compare(*captures, args.arm)
+    print(json.dumps(report, indent=2))
+    return int(args.fail_on_regression and bool(report["lost_passes"]))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
