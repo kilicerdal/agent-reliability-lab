@@ -46,9 +46,11 @@ def audit(root=ROOT, *, timeout=60):
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         return {**result, "integrity_error": str(exc)}
 
-    # Run only repository-defined offline commands after verifying the manifest.
+    # Run only verified offline commands and keep assertion-based graders enabled.
     env = {
-        key: value for key, value in os.environ.items() if not key.startswith("OPENAI_")
+        key: value
+        for key, value in os.environ.items()
+        if key != "PYTHONOPTIMIZE" and not key.startswith("OPENAI_")
     }
     for name, spec in COMPARISONS.items():
         entry = {"comparison": name, "passed": False}
