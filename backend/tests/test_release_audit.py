@@ -23,10 +23,12 @@ def fixtures(monkeypatch, tmp_path):
 def test_release_audit_reports_result_drift(monkeypatch, tmp_path):
     fixtures(monkeypatch, tmp_path)
     monkeypatch.setenv("OPENAI_API_KEY", "test-only")
+    monkeypatch.setenv("PYTHONOPTIMIZE", "1")
 
     def run(args, *, env, **kwargs):
         assert args[1:] == ["-m", "backend.reliability.verify"]
         assert "OPENAI_API_KEY" not in env
+        assert "PYTHONOPTIMIZE" not in env
         return SimpleNamespace(
             returncode=0, stdout='{"runs": 3, "passed": 1}', stderr=""
         )
