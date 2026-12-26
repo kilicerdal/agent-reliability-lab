@@ -96,12 +96,24 @@ def test_partial_dispatch_and_scoped_handoff(suite):
         ],
     )
     dispatch = incident_dispatch(case)
-    trace = [{"type": "tool", "ok": True, "result": dispatch("read_logs", {})}]
+    trace = [
+        {
+            "type": "tool",
+            "ok": True,
+            "name": "read_logs",
+            "result": dispatch("read_logs", {}),
+        }
+    ]
     first = evidence_decision(case, diagnosis, records=current_records(case, trace))
     assert first["confidence"] == "plausible"
     assert first["handoff"]["next_tool"] == "read_deployments"
     trace.append(
-        {"type": "tool", "ok": True, "result": dispatch("read_deployments", {})}
+        {
+            "type": "tool",
+            "ok": True,
+            "name": "read_deployments",
+            "result": dispatch("read_deployments", {}),
+        }
     )
     assert (
         evidence_decision(case, diagnosis, records=current_records(case, trace))[
@@ -363,3 +375,36 @@ def test_targeted_read_scores_same_initial_diagnosis(
         "name": "read_deployments",
     }
     assert len(payloads) == 4
+
+
+@pytest.mark.parametrize(
+    "mismatch",
+    ["tool", "timestamp", "service", "environment", "missing_context", "duplicate"],
+)
+def test_scoped_confidence_rejects_reassigned_observations(suite, mismatch):
+    case = suite[0]["counterfactual-confirmed"]
+    dispatch = incident_dispatch(case)
+    trace = [
+        {"type": "tool", "ok": True, "name": name, "result": dispatch(name, {})}
+        for name in ("read_logs", "read_deployments")
+    ]
+    assert (
+        evidence_decision(case, records=current_records(case, trace))["cause"]
+        == "worker_stopped"
+    )
+    record = trace[1]["result"]["records"][0]
+    if mismatch == "tool":
+        trace[1]["name"] = "read_queue"
+    elif mismatch == "missing_context":
+        record.pop("context")
+    elif mismatch == "duplicate":
+        duplicate = json.loads(json.dumps(record))
+        duplicate["context"]["service"] = "other-service"
+        trace[1]["result"]["records"].append(duplicate)
+    else:
+        record["context"][mismatch] = (
+            "2020-01-01T00:00:00Z" if mismatch == "timestamp" else "other"
+        )
+    scoped = current_records(case, trace)
+    assert record["evidence_id"] not in scoped
+    assert evidence_decision(case, records=scoped)["cause"] == "unknown"
