@@ -485,3 +485,73 @@ test("handoff decisions are backed by static traces", async ({
     }),
   ).toBe(true);
 });
+
+test("multi-step recovery replays eight recorded scenarios without API calls", async ({
+  page,
+  baseURL,
+}) => {
+  const unexpected: string[] = [];
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("request", (request) => {
+    const target = new URL(request.url());
+    if (
+      request.method() !== "GET" ||
+      target.origin !== new URL(baseURL!).origin ||
+      target.pathname.split("/").includes("api")
+    ) {
+      unexpected.push(request.url());
+    }
+  });
+  await page.goto("./#multistep-recovery", { waitUntil: "networkidle" });
+  const section = page.locator("#multistep-recovery");
+  const rows = section
+    .getByRole("table", { name: "Recorded recovery outcomes" })
+    .getByRole("row");
+  await expect(rows.locator("td")).toHaveText([
+    "8/8",
+    "8/8",
+    "8/8",
+    "5/8",
+    "3/8",
+    "7/8",
+  ]);
+  const selector = section.getByLabel("Recovery scenario");
+  await expect(selector.locator("option")).toHaveCount(8);
+  await section.getByText("Inspect tool sequence").click();
+  await expect(
+    section.getByText("retry_limit_reached", { exact: false }),
+  ).toBeVisible();
+  await expect(section).toContainText("Strict failure");
+  const href = await section
+    .getByRole("link", { name: "Download all eight recovery traces" })
+    .getAttribute("href");
+  const response = await page.request.get(
+    new URL(href!, page.url()).toString(),
+  );
+  expect(response.ok()).toBe(true);
+  const replay = await response.json();
+  expect(replay.trials).toHaveLength(8);
+  for (const trial of replay.trials) {
+    await selector.selectOption(trial.incident);
+    await expect(section).toContainText("Final cause " + trial.diagnosis.cause);
+    await expect(section).toContainText(
+      trial.escalated ? "Escalated to queue" : "Stopped after confirmation",
+    );
+    await expect(section.locator("ol li")).toHaveCount(trial.trace.length);
+    for (const claim of trial.diagnosis.claims) {
+      await expect(section.locator("ul")).toContainText(claim.quote);
+    }
+  }
+  await selector.selectOption("partial-competing-route");
+  await expect(section).toContainText(
+    "Competing causes db_latency, dependency_config",
+  );
+  await expect(section).toContainText("Partial result");
+  await expect(section).toContainText("Final cause unknown");
+  await expect(
+    page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  ).resolves.toBe(true);
+  expect(errors).toEqual([]);
+  expect(unexpected).toEqual([]);
+});
