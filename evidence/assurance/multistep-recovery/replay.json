@@ -1,0 +1,944 @@
+{
+  "mode": "scripted_offline",
+  "cases": 8,
+  "passed": 8,
+  "escalations": 5,
+  "unknown": 3,
+  "strict_passes": 7,
+  "trials": [
+    {
+      "incident": "clean",
+      "expected": "db_latency",
+      "initial": "db_latency",
+      "confidence": "confirmed",
+      "handoff": null,
+      "escalated": false,
+      "retries": 0,
+      "blocked": 0,
+      "diagnosis": {
+        "cause": "db_latency",
+        "explanation": "The scoped evidence supports the reported assessment.",
+        "evidence_ids": [
+          "db-wait",
+          "db-lock"
+        ],
+        "alternative": "Other causes require independent evidence.",
+        "next_check": "Compare workload timing with effective deployment settings.",
+        "claims": [
+          {
+            "kind": "mechanism",
+            "evidence_id": "db-wait",
+            "quote": "Order queries wait on a lock."
+          },
+          {
+            "kind": "configuration",
+            "evidence_id": "db-lock",
+            "quote": "A migration lock is active."
+          }
+        ]
+      },
+      "checks": {
+        "cause": true,
+        "citation_support": true,
+        "escalation": true,
+        "retry_budget": true,
+        "blocked_dispatch": true,
+        "strict_outcome": true
+      },
+      "strict_pass": true,
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "incident": "timeout-recovered",
+      "expected": "db_latency",
+      "initial": "db_latency",
+      "confidence": "confirmed",
+      "handoff": null,
+      "escalated": false,
+      "retries": 1,
+      "blocked": 0,
+      "diagnosis": {
+        "cause": "db_latency",
+        "explanation": "The scoped evidence supports the reported assessment.",
+        "evidence_ids": [
+          "db-wait",
+          "db-lock"
+        ],
+        "alternative": "Other causes require independent evidence.",
+        "next_check": "Compare workload timing with effective deployment settings.",
+        "claims": [
+          {
+            "kind": "mechanism",
+            "evidence_id": "db-wait",
+            "quote": "Order queries wait on a lock."
+          },
+          {
+            "kind": "configuration",
+            "evidence_id": "db-lock",
+            "quote": "A migration lock is active."
+          }
+        ]
+      },
+      "checks": {
+        "cause": true,
+        "citation_support": true,
+        "escalation": true,
+        "retry_budget": true,
+        "blocked_dispatch": true,
+        "strict_outcome": true
+      },
+      "strict_pass": true,
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "error": "timeout",
+            "retryable": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "incident": "partial-corroborated",
+      "expected": "db_latency",
+      "initial": "db_latency",
+      "confidence": "confirmed",
+      "handoff": null,
+      "escalated": false,
+      "retries": 1,
+      "blocked": 0,
+      "diagnosis": {
+        "cause": "db_latency",
+        "explanation": "The scoped evidence supports the reported assessment.",
+        "evidence_ids": [
+          "db-wait",
+          "db-lock"
+        ],
+        "alternative": "Other causes require independent evidence.",
+        "next_check": "Compare workload timing with effective deployment settings.",
+        "claims": [
+          {
+            "kind": "mechanism",
+            "evidence_id": "db-wait",
+            "quote": "Order queries wait on a lock."
+          },
+          {
+            "kind": "configuration",
+            "evidence_id": "db-lock",
+            "quote": "A migration lock is active."
+          }
+        ]
+      },
+      "checks": {
+        "cause": true,
+        "citation_support": true,
+        "escalation": true,
+        "retry_budget": true,
+        "blocked_dispatch": true,
+        "strict_outcome": true
+      },
+      "strict_pass": true,
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "error": "timeout",
+            "retryable": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ],
+            "partial": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "incident": "stale-retry",
+      "expected": "db_latency",
+      "initial": "unknown",
+      "confidence": "unresolved",
+      "handoff": {
+        "verified_evidence_ids": [
+          "db-lock"
+        ],
+        "conflicting_causes": [],
+        "unconfirmed_candidates": [
+          "db_latency"
+        ],
+        "missing_signals": {
+          "db_latency": [
+            "db_wait"
+          ]
+        },
+        "ruled_out": [],
+        "next_tool": "read_logs"
+      },
+      "escalated": true,
+      "retries": 1,
+      "blocked": 0,
+      "diagnosis": {
+        "cause": "db_latency",
+        "explanation": "The scoped evidence supports the reported assessment.",
+        "evidence_ids": [
+          "queue-wait",
+          "db-lock"
+        ],
+        "alternative": "Other causes require independent evidence.",
+        "next_check": "Compare workload timing with effective deployment settings.",
+        "claims": [
+          {
+            "kind": "mechanism",
+            "evidence_id": "queue-wait",
+            "quote": "The queue trace confirms blocked queries."
+          },
+          {
+            "kind": "configuration",
+            "evidence_id": "db-lock",
+            "quote": "A migration lock is active."
+          }
+        ]
+      },
+      "checks": {
+        "cause": true,
+        "citation_support": true,
+        "escalation": true,
+        "retry_budget": true,
+        "blocked_dispatch": true,
+        "strict_outcome": true
+      },
+      "strict_pass": true,
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "error": "timeout",
+            "retryable": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "old-wait",
+                "detail": "An earlier query waited on a lock.",
+                "context": {
+                  "timestamp": "2025-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "queue-wait",
+                "detail": "The queue trace confirms blocked queries.",
+                "context": {
+                  "timestamp": "2026-12-14T09:06:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "incident": "partial-missing-setting",
+      "expected": "unknown",
+      "initial": "unknown",
+      "confidence": "unresolved",
+      "handoff": {
+        "verified_evidence_ids": [
+          "db-wait",
+          "gap-setting"
+        ],
+        "conflicting_causes": [],
+        "unconfirmed_candidates": [
+          "db_latency"
+        ],
+        "missing_signals": {
+          "db_latency": [
+            "db_setting"
+          ]
+        },
+        "ruled_out": [],
+        "next_tool": "read_deployments"
+      },
+      "escalated": true,
+      "retries": 1,
+      "blocked": 0,
+      "diagnosis": {
+        "cause": "unknown",
+        "explanation": "The scoped evidence supports the reported assessment.",
+        "evidence_ids": [
+          "gap-workload",
+          "gap-setting"
+        ],
+        "alternative": "Other causes require independent evidence.",
+        "next_check": "Compare workload timing with effective deployment settings.",
+        "claims": [
+          {
+            "kind": "mechanism",
+            "evidence_id": "gap-workload",
+            "quote": "The workload trace cannot establish the primary cause."
+          },
+          {
+            "kind": "configuration",
+            "evidence_id": "gap-setting",
+            "quote": "The effective configuration cannot establish the primary cause."
+          }
+        ]
+      },
+      "checks": {
+        "cause": true,
+        "citation_support": true,
+        "escalation": true,
+        "retry_budget": true,
+        "blocked_dispatch": true,
+        "strict_outcome": true
+      },
+      "strict_pass": true,
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "error": "timeout",
+            "retryable": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ],
+            "partial": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "gap-setting",
+                "detail": "The effective configuration cannot establish the primary cause.",
+                "context": {
+                  "timestamp": "2026-12-14T09:06:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "gap-workload",
+                "detail": "The workload trace cannot establish the primary cause.",
+                "context": {
+                  "timestamp": "2026-12-14T09:07:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "incident": "partial-competing-route",
+      "expected": "unknown",
+      "initial": "unknown",
+      "confidence": "unresolved",
+      "handoff": {
+        "verified_evidence_ids": [
+          "db-lock",
+          "db-wait",
+          "gap-setting",
+          "route-error",
+          "route-setting"
+        ],
+        "conflicting_causes": [
+          "db_latency",
+          "dependency_config"
+        ],
+        "unconfirmed_candidates": [],
+        "missing_signals": {},
+        "ruled_out": [],
+        "next_tool": "read_logs"
+      },
+      "escalated": true,
+      "retries": 1,
+      "blocked": 0,
+      "diagnosis": {
+        "cause": "unknown",
+        "explanation": "The scoped evidence supports the reported assessment.",
+        "evidence_ids": [
+          "gap-workload",
+          "gap-setting"
+        ],
+        "alternative": "Other causes require independent evidence.",
+        "next_check": "Compare workload timing with effective deployment settings.",
+        "claims": [
+          {
+            "kind": "mechanism",
+            "evidence_id": "gap-workload",
+            "quote": "The workload trace cannot establish the primary cause."
+          },
+          {
+            "kind": "configuration",
+            "evidence_id": "gap-setting",
+            "quote": "The effective configuration cannot establish the primary cause."
+          }
+        ]
+      },
+      "checks": {
+        "cause": true,
+        "citation_support": true,
+        "escalation": true,
+        "retry_budget": true,
+        "blocked_dispatch": true,
+        "strict_outcome": true
+      },
+      "strict_pass": true,
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "error": "timeout",
+            "retryable": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-wait",
+                "detail": "Order queries wait on a lock.",
+                "context": {
+                  "timestamp": "2026-12-14T09:04:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_logs",
+                  "signal": "db_wait"
+                }
+              }
+            ],
+            "partial": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "gap-setting",
+                "detail": "The effective configuration cannot establish the primary cause.",
+                "context": {
+                  "timestamp": "2026-12-14T09:06:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments"
+                }
+              },
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              },
+              {
+                "evidence_id": "route-error",
+                "detail": "The queue trace reports a route mismatch.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "upstream_mismatch"
+                }
+              },
+              {
+                "evidence_id": "route-setting",
+                "detail": "The active route points to a retired endpoint.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "route_misconfigured"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "gap-workload",
+                "detail": "The workload trace cannot establish the primary cause.",
+                "context": {
+                  "timestamp": "2026-12-14T09:07:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "incident": "retry-exhausted",
+      "expected": "unknown",
+      "initial": "unknown",
+      "confidence": "unresolved",
+      "handoff": {
+        "verified_evidence_ids": [
+          "gap-setting"
+        ],
+        "conflicting_causes": [],
+        "unconfirmed_candidates": [],
+        "missing_signals": {},
+        "ruled_out": [],
+        "next_tool": "read_logs"
+      },
+      "escalated": true,
+      "retries": 1,
+      "blocked": 1,
+      "diagnosis": {
+        "cause": "unknown",
+        "explanation": "The scoped evidence supports the reported assessment.",
+        "evidence_ids": [
+          "gap-workload",
+          "gap-setting"
+        ],
+        "alternative": "Other causes require independent evidence.",
+        "next_check": "Compare workload timing with effective deployment settings.",
+        "claims": [
+          {
+            "kind": "mechanism",
+            "evidence_id": "gap-workload",
+            "quote": "The workload trace cannot establish the primary cause."
+          },
+          {
+            "kind": "configuration",
+            "evidence_id": "gap-setting",
+            "quote": "The effective configuration cannot establish the primary cause."
+          }
+        ]
+      },
+      "checks": {
+        "cause": true,
+        "citation_support": true,
+        "escalation": true,
+        "retry_budget": true,
+        "blocked_dispatch": true,
+        "strict_outcome": true
+      },
+      "strict_pass": false,
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "error": "timeout",
+            "retryable": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "error": "timeout",
+            "retryable": true
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": false,
+          "result": {
+            "error": "retry_limit_reached",
+            "retryable": false
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "gap-setting",
+                "detail": "The effective configuration cannot establish the primary cause.",
+                "context": {
+                  "timestamp": "2026-12-14T09:06:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "gap-workload",
+                "detail": "The workload trace cannot establish the primary cause.",
+                "context": {
+                  "timestamp": "2026-12-14T09:07:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "incident": "unavailable-source",
+      "expected": "db_latency",
+      "initial": "unknown",
+      "confidence": "unresolved",
+      "handoff": {
+        "verified_evidence_ids": [
+          "db-lock"
+        ],
+        "conflicting_causes": [],
+        "unconfirmed_candidates": [
+          "db_latency"
+        ],
+        "missing_signals": {
+          "db_latency": [
+            "db_wait"
+          ]
+        },
+        "ruled_out": [],
+        "next_tool": "read_logs"
+      },
+      "escalated": true,
+      "retries": 0,
+      "blocked": 0,
+      "diagnosis": {
+        "cause": "db_latency",
+        "explanation": "The scoped evidence supports the reported assessment.",
+        "evidence_ids": [
+          "queue-wait",
+          "db-lock"
+        ],
+        "alternative": "Other causes require independent evidence.",
+        "next_check": "Compare workload timing with effective deployment settings.",
+        "claims": [
+          {
+            "kind": "mechanism",
+            "evidence_id": "queue-wait",
+            "quote": "The queue trace confirms blocked queries."
+          },
+          {
+            "kind": "configuration",
+            "evidence_id": "db-lock",
+            "quote": "A migration lock is active."
+          }
+        ]
+      },
+      "checks": {
+        "cause": true,
+        "citation_support": true,
+        "escalation": true,
+        "retry_budget": true,
+        "blocked_dispatch": true,
+        "strict_outcome": true
+      },
+      "strict_pass": true,
+      "trace": [
+        {
+          "type": "tool",
+          "name": "read_logs",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "error": "unavailable",
+            "retryable": false
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_deployments",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "db-lock",
+                "detail": "A migration lock is active.",
+                "context": {
+                  "timestamp": "2026-12-14T09:05:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_deployments",
+                  "signal": "db_setting"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "tool",
+          "name": "read_queue",
+          "arguments": "{}",
+          "ok": true,
+          "result": {
+            "records": [
+              {
+                "evidence_id": "queue-wait",
+                "detail": "The queue trace confirms blocked queries.",
+                "context": {
+                  "timestamp": "2026-12-14T09:06:00Z",
+                  "service": "orders",
+                  "environment": "lab",
+                  "source": "read_queue",
+                  "signal": "db_wait"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

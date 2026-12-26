@@ -66,7 +66,7 @@ Run `python -m pytest -q backend/tests/test_agent.py` to exercise scripted recov
 
 ### Verify the comparison manifest
 
-Run `python -m backend.reliability.evidence_manifest` before regrading. The [comparison manifest](../evidence/comparison-manifest.json) lists offline commands and SHA-256 digests for fifteen comparisons, including their checked-in traces, inputs, and grader files. It identifies the files used for reproduction at this checkout. Historical capture manifests retain their original run metadata. CI verifies the inventory and digests before running the existing graders.
+Run `python -m backend.reliability.evidence_manifest` before regrading. The [comparison manifest](../evidence/comparison-manifest.json) lists offline commands and SHA-256 digests for sixteen comparisons, including their checked-in traces, inputs, and grader files. It identifies the files used for reproduction at this checkout. Historical capture manifests retain their original run metadata. CI verifies the inventory and digests before running the existing graders.
 
 When intentionally updating a covered input, report, or grader, review the diff and regenerate the manifest with `python -m backend.reliability.evidence_manifest --generate > evidence/comparison-manifest.json`.
 
@@ -87,3 +87,9 @@ Run `python -m backend.reliability.conflict_replay --with-controls` to regrade e
 ### Conflict challenge matrix
 
 Run `python -m backend.reliability.conflict_challenge` to regenerate the [54-case report](../evidence/assurance/conflict-challenge/summary.json). The suite pairs three fault types in both orders and tests nine conditions, including out-of-window evidence, cross-service and cross-environment records, an observation attached to the wrong tool, and a competing mechanism discovered on the third read. Expected guard outcomes are specified in the fixtures. This scripted benchmark measures the evidence guard with zero model calls.
+
+### Multi-step recovery
+
+Run `python -m backend.reliability.multistep_recovery` to regenerate the [eight scripted trials](../evidence/assurance/multistep-recovery/replay.json). The harness uses the recovery loop, scoped evidence rules, escalation policy, and citation grader with synthetic tool responses. It records each tool result, initial confidence, handoff, final diagnosis, and per-trial checks. No model calls are made.
+
+All eight cases met their expected cause, citation, escalation, and retry outcomes. Five escalated to a queue read and three ended in `unknown`. The strict grader passed seven. In the eighth case the script attempted a third log read after two timeouts. The loop blocked it and the grader correctly counted the denied call as a strict failure. The benchmark verifies the policy and tool loop on these fixtures.
