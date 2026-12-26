@@ -23,6 +23,7 @@ await writeFile(
   JSON.stringify(runs, null, 2) + "\n",
 );
 for (const [source, name] of [
+  ["assurance/multistep-recovery/replay.json", "multistep-recovery.json"],
   ["comparison-manifest.json", "comparison-manifest.json"],
   ["v2/summary.json", "v2-scorecard.json"],
   ["v2/runs.jsonl", "v2-traces.jsonl"],
@@ -343,6 +344,9 @@ await writeFile(
   resolve("app/showcase/recorded-data.json"),
   JSON.stringify({
     investigations: runs,
+    multistepRecovery: await readCapture(
+      "assurance/multistep-recovery/replay.json",
+    ),
     conflictEvidence: {
       challenge: await readCapture("assurance/conflict-challenge/summary.json"),
       replay: await readCapture("assurance/conflict-followthrough/replay.json"),

@@ -7,6 +7,7 @@ import ConflictComparison, {
   type ConflictEvidence,
 } from "./conflict-comparison";
 import HandoffComparison, { type HandoffEvidence } from "./handoff-comparison";
+import RecoveryBenchmark, { type RecoveryEvidence } from "./recovery-benchmark";
 import LiveEscalation, { type EscalationEvidence } from "./live-escalation";
 import PairedCitations, { type PairedEvidence } from "./paired-citations";
 import ModelComparison, { type RecoveryComparison } from "./model-comparison";
@@ -373,6 +374,7 @@ function BlindComparison({ blind }: { blind: BlindEvaluation }) {
 export default function Showcase({
   investigations,
   conflictEvidence,
+  multistepRecovery,
   comparison,
   incidents,
   failures,
@@ -385,6 +387,7 @@ export default function Showcase({
 }: {
   investigations: Investigation[];
   conflictEvidence: ConflictEvidence;
+  multistepRecovery: RecoveryEvidence;
   comparison: Comparison;
   incidents: Incident[];
   failures: Failure[];
@@ -443,6 +446,7 @@ export default function Showcase({
             <a href="#model-comparison">Model comparison</a>
             <a href="#paired-citations">Citation review</a>
             <a href="#live-escalation">Live escalation</a>
+            <a href="#multistep-recovery">Recovery sequences</a>
             <a href="#approval">Approval</a>
           </nav>
         </div>
@@ -729,6 +733,7 @@ export default function Showcase({
         />
         <ConflictComparison evidence={conflictEvidence} />
         <LiveEscalation evidence={liveEscalation} />
+        <RecoveryBenchmark evidence={multistepRecovery} />
         <HandoffComparison evidence={handoff} />
         <section
           id="approval"
