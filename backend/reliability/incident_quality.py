@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, model_validator
 
-from .assurance import check_citations, observed_records
+from .assurance import check_citations
 
 Signal = Literal[
     "db_wait",
@@ -72,11 +72,27 @@ def current_records(case, trace=None):
     }
     if trace is None:
         return records
-    observed, inconsistent = observed_records(trace)
+    expected = {
+        (tool, record.evidence_id): record.model_dump(mode="json", exclude_none=True)
+        for tool, entries in case.tools.items()
+        for record in entries
+        if record.evidence_id in records
+    }
+    observed = set()
+    inconsistent = set()
+    for event in trace:
+        if event["type"] != "tool" or not event.get("ok"):
+            continue
+        for item in event["result"].get("records", []):
+            key = item["evidence_id"]
+            if expected.get((event.get("name"), key)) == item:
+                observed.add(key)
+            else:
+                inconsistent.add(key)
     return {
         key: record
         for key, record in records.items()
-        if key not in inconsistent and observed.get(key) == record.detail
+        if key in observed and key not in inconsistent
     }
 
 
