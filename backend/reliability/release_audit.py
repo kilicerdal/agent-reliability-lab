@@ -12,6 +12,7 @@ from pathlib import Path
 from .evidence_manifest import ASSURANCE, COMPARISONS, MANIFEST, ROOT, verify
 
 PUBLISHED_OUTPUTS = {
+    "multistep-recovery": ASSURANCE + "multistep-recovery/replay.json",
     "blind-cause-contract": "evidence/cause-contract-blind/paired.json",
     "live-escalation": ASSURANCE + "live-escalation/summary.json",
     "evidence-handoff": ASSURANCE + "evidence-handoff/summary.json",

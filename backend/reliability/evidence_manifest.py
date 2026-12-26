@@ -146,6 +146,14 @@ COMPARISONS["conflict-challenge-matrix"] = entry(
     "python -m backend.reliability.conflict_challenge",
 )
 
+COMPARISONS["multistep-recovery"] = entry(
+    ASSURANCE + "multistep-recovery",
+    ("replay.json",),
+    ("backend/lab/budget.py",),
+    ("multistep_recovery", "agent", "live_escalation", "window_read_challenge"),
+    "python -m backend.reliability.multistep_recovery",
+)
+
 
 def build(root=ROOT):
     comparisons = {}

@@ -246,6 +246,22 @@
         "evidence/assurance/conflict-challenge/summary.json": "04a5922b8f382b7333cc1e1ec312830d5ce5ea8a8b21be9c9cc089d67ede3a52",
         "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
       }
+    },
+    "multistep-recovery": {
+      "command": "python -m backend.reliability.multistep_recovery",
+      "sha256": {
+        "backend/lab/budget.py": "cb3e33b59e7c314e7a5954fa1c3d2092dc366602281013f27a8c410513f59640",
+        "backend/lab/contracts.py": "03bb49b65ec199553de628e24265a0d3cdc898702e09b6e78a1476264520ffef",
+        "backend/reliability/agent.py": "45458175d4467604a0990f901753c84871c68d0962340a68d55245fe89f1866a",
+        "backend/reliability/assurance.py": "7089382a708fba367f987c07aa791d6c0bab738b80a7b0ce28bf5235ca967110",
+        "backend/reliability/blind_intake.py": "66135679c74b221e1423004bca7e58ad791f365351f40002faaa3e1275e2dbe0",
+        "backend/reliability/incident_quality.py": "a17dffe999ced3416ef0498e331bb9ad16143b52f164b2f891c399ea485e99bf",
+        "backend/reliability/live_escalation.py": "711b79476eed9acf63b5b37507373cd46a09ae30f746e63db7d6943fb4dccadb",
+        "backend/reliability/multistep_recovery.py": "80f85f2704211e9f51cfbdcd947f2c6d9996b3ab447949e6952fd2f208159f20",
+        "backend/reliability/window_read_challenge.py": "68330caa83303e1299d32f845e29c721e4fdda87060590f15a75d65f855679c3",
+        "evidence/assurance/multistep-recovery/replay.json": "2f92a3922b87000d7a2241371b7aa1faede95676c4755017bc813f46511a73c7",
+        "requirements.lock": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+      }
     }
   }
 }
