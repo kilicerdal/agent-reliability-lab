@@ -5,7 +5,13 @@
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-black)
 [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**An AI incident investigator with an independent verdict.** Inject a synthetic failure, let the investigator inspect read-only tools, then check its diagnosis against the known cause and actual workload state.
+An AI incident investigator with an independent verdict. Synthetic failures are investigated through read-only tools and checked against known causes and workload state.
+
+**Review in five minutes:** [Reviewer journey](docs/REVIEWER_GUIDE.md) · [Setup and test commands](docs/REVIEWER_GUIDE.md#offline-setup-and-checks) · [Evidence and limitations](docs/reproduce-evidence.md) · [Current main CI](https://github.com/kilicerdal/agent-reliability-lab/actions?query=branch%3Amain)
+
+> Recorded synthetic experiments; lab-authored cases do not establish production readiness or general model accuracy.
+
+[![Conceptual overview of agent-reliability-lab; not an execution screenshot](docs/assets/social-preview.png)](docs/REVIEWER_GUIDE.md)
 
 **Start here: [open the V4.2 recorded workbench](https://kilicerdal.github.io/agent-reliability-lab/#trial-workbench).** No installation, API key or paid model request is needed. [Current release scorecard](docs/release-scorecard.md) · [Replay the evidence offline](docs/reproduce-evidence.md)
 
