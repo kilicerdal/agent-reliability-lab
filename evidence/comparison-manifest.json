@@ -13,7 +13,7 @@
         "backend/reliability/verify.py": "da490abdd439fefd08352ab4a128229673a7978282066ea558c377f95e7812aa",
         "evidence/v2/runs.jsonl": "38d28510bb5e4135756b92dd6e68af82d92b90690644a4148e8abc08f342dafd",
         "evidence/v2/summary.json": "409460f3d016f70b8c7e178f0d8c0ebf55882a556c1bddd7d855b57e8ffe26dd",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "blind-cause-contract": {
@@ -31,7 +31,7 @@
         "evidence/cause-contract-blind/paired.json": "5d384a43697fa26ade2a5b86f91219d1c893cb3d7455a55c9937a25e942937b8",
         "evidence/cause-contract-blind/runs.jsonl": "25a93847f4d09238cba9d8251bdb0cb44f97e66f3f02852939089595d0adf541",
         "evidence/cause-contract-blind/summary.json": "19751fb768c4aa4e17b2d39e7c54c2bdf608df29846cbd88d4c0f2f0670e4fe8",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "model-recovery": {
@@ -47,7 +47,7 @@
         "evidence/assurance/live-recovery/manifest.json": "f0df8e03507707abdf2922ae0e4fbff9bce92fd7ae3a3e326b8d558efc70f4d3",
         "evidence/assurance/live-recovery/runs.jsonl": "b7cfb3233a09155d86f481fc1982ac06e4f7cbacc7c73e9cf2f112891333f2fe",
         "evidence/assurance/live-recovery/summary.json": "4c858f0dac2d8c97033067a5596a2c92865853df798e5ba6bc04c70e32dde653",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "paired-citation-review": {
@@ -64,7 +64,7 @@
         "evidence/assurance/citation-review-paired/observations.json": "f225205001df00706095e7982e68ac8e68d327626cd996d21a68fa1316b0415c",
         "evidence/assurance/citation-review-paired/runs.jsonl": "db3a9fd9d9a5515a65f12504799df4b47a32916d7787a1ce28e7628980307fd5",
         "evidence/assurance/citation-review-paired/summary.json": "d24af423e32dc774f357aeab752b4ca217a2cfc5f7849d2f921149393dfd3180",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "live-escalation": {
@@ -82,7 +82,7 @@
         "evidence/assurance/live-escalation/manifest.json": "a47ee084888d0082f7a65519c122f2a2f644908c8fac83a17d71d3db70184de1",
         "evidence/assurance/live-escalation/runs.jsonl": "106559a689bd1d3c22f5435221f9728d5290da5ed6e44f5bfcec5c7ac3d4e34c",
         "evidence/assurance/live-escalation/summary.json": "b05243821d489f94afd128b715f438b3f16eb9856d22b8082a5fdc29de285e41",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "evidence-handoff": {
@@ -102,7 +102,7 @@
         "evidence/assurance/evidence-handoff/runs.jsonl": "3461b4a2ff5ffb9a9dac659779f035817b23ef07920a86b3a5ce553600576f90",
         "evidence/assurance/evidence-handoff/summary.json": "35106f871088c659dfb0e121a3834768ce361c1d7129ed9e1ab350d3c1146d56",
         "evidence/assurance/live-escalation/runs.jsonl": "106559a689bd1d3c22f5435221f9728d5290da5ed6e44f5bfcec5c7ac3d4e34c",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "conflict-followthrough": {
@@ -120,7 +120,7 @@
         "evidence/assurance/conflict-followthrough/before.json": "b5611907761566702c615523139e05c5f0d09fc9b52d1c5696abec6fa15b046d",
         "evidence/assurance/conflict-followthrough/replay.json": "1cb5cd44063a80c1cccab86ad357f4aba17bc3a372c584fc8162806deeb8e122",
         "evidence/assurance/live-escalation/runs.jsonl": "106559a689bd1d3c22f5435221f9728d5290da5ed6e44f5bfcec5c7ac3d4e34c",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "window-read-challenge": {
@@ -132,7 +132,7 @@
         "backend/reliability/incident_quality.py": "a17dffe999ced3416ef0498e331bb9ad16143b52f164b2f891c399ea485e99bf",
         "backend/reliability/window_read_challenge.py": "68330caa83303e1299d32f845e29c721e4fdda87060590f15a75d65f855679c3",
         "evidence/assurance/window-read-challenge/replay.json": "d757772cb6fed5d5ff281c584539de855df665971d9e782998aa77dcb85c130c",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "cause-contract": {
@@ -147,7 +147,7 @@
         "backend/reliability/verify.py": "da490abdd439fefd08352ab4a128229673a7978282066ea558c377f95e7812aa",
         "evidence/cause-contract/runs.jsonl": "82ea0927135330d1be69e5f83b69bb206b6459bfc5010d8a4ad040a564d1af73",
         "evidence/cause-contract/summary.json": "9c4d2db23499ec62e3629e62c1f428e820ee4d19c6925725a6aab8e1dfe09259",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "cause-contract-mixed": {
@@ -162,7 +162,7 @@
         "backend/reliability/verify.py": "da490abdd439fefd08352ab4a128229673a7978282066ea558c377f95e7812aa",
         "evidence/cause-contract-mixed/runs.jsonl": "e7762243476118ca8987809ca5d1076c76cb5ffb5aaadcb14ff0aac9ecbdbc2f",
         "evidence/cause-contract-mixed/summary.json": "a1f15c2272ce13840304ffb318cb7abf464923e8c427bc4f3368d54a25092430",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "citation-review-fixed-cap": {
@@ -178,7 +178,7 @@
         "evidence/assurance/citation-review-fixed-cap/manifest.json": "0f7eb276ad503b8d647158a41191a45ab7c093d816c2ddb4f8576f7255fc385b",
         "evidence/assurance/citation-review-fixed-cap/runs.jsonl": "acca6df6ed3dcff12166f0a60436a950cb25cc55926d00a2c8ef3e1e06ee71f2",
         "evidence/assurance/citation-review-fixed-cap/summary.json": "7ce5d7976e639a902333ef650facdb1b42906a56c8f8b739e2152722918b01bd",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "citation-review-matched-budget": {
@@ -194,7 +194,7 @@
         "evidence/assurance/citation-review-matched-budget/manifest.json": "5239c0389181a1e31d15041fa8ecc28cb9d221ae7771c96e2521f7ea08142137",
         "evidence/assurance/citation-review-matched-budget/runs.jsonl": "04896b35693a68c178f89b465002bab9f177eb05d147b60d4c3b055b6ec54cfc",
         "evidence/assurance/citation-review-matched-budget/summary.json": "3a080b272ce531a053834144c48008e25945bdb897f33031d6699c6617464ea3",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "targeted-read-controlled": {
@@ -211,7 +211,7 @@
         "evidence/assurance/targeted-read-controlled/manifest.json": "69ee3e8fab45750204249457f098caafc3ec5077413f0fb22cc5794140bf91d2",
         "evidence/assurance/targeted-read-controlled/runs.jsonl": "e6ef71184631e93e08cfa0ac3e249f4f6c01004a2f57e230703a2ec94849472b",
         "evidence/assurance/targeted-read-controlled/summary.json": "79f562b6b3a98ad31d64ed37981cb21b368d3a994fd1cb1883f7a1163373f9b4",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "selective-stress": {
@@ -230,7 +230,7 @@
         "evidence/assurance/selective-stress/quality.json": "dcd1ce4d24c02dbf609f22dc6fa8b20f79f0bab62f6b7c6a2adecd30bab3b0ba",
         "evidence/assurance/selective-stress/runs.jsonl": "aa8a0cf16ddafcf47634a0ff7dd76c73d3ef6e42bf8e4f1053b5e02e5753cac1",
         "evidence/assurance/selective-stress/summary.json": "743ad8c7ce74ee08530371c894492ce2bbd477f186b4ab2ba7a729cd8b53d5ff",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "conflict-challenge-matrix": {
@@ -244,7 +244,7 @@
         "backend/reliability/incident_quality.py": "a17dffe999ced3416ef0498e331bb9ad16143b52f164b2f891c399ea485e99bf",
         "backend/reliability/window_read_challenge.py": "68330caa83303e1299d32f845e29c721e4fdda87060590f15a75d65f855679c3",
         "evidence/assurance/conflict-challenge/summary.json": "04a5922b8f382b7333cc1e1ec312830d5ce5ea8a8b21be9c9cc089d67ede3a52",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     },
     "multistep-recovery": {
@@ -260,7 +260,7 @@
         "backend/reliability/multistep_recovery.py": "80f85f2704211e9f51cfbdcd947f2c6d9996b3ab447949e6952fd2f208159f20",
         "backend/reliability/window_read_challenge.py": "68330caa83303e1299d32f845e29c721e4fdda87060590f15a75d65f855679c3",
         "evidence/assurance/multistep-recovery/replay.json": "2f92a3922b87000d7a2241371b7aa1faede95676c4755017bc813f46511a73c7",
-        "requirements.lock.txt": "ad3be0c94cefa15d7aed881a26d24d8664e4dd3af4d4c1b69b988c7c2e84f49b"
+        "requirements.lock.txt": "2b4c01e733a8e661c7a65aff6967bf84cd9a5e7dc79d98cc87e880462dcbee5f"
       }
     }
   }

@@ -37,3 +37,5 @@ Tests and public viewing must not initiate paid model requests. A live experimen
 Describe what changed, why, commands run and any unverified or skipped scope in the PR. For a viewer change, verify desktop/mobile layouts, keyboard navigation and the existing static-network guard. Original V1 screenshots remain historical illustrations; current screenshots must identify the current viewer.
 
 The current comparison manifest fingerprints the canonical lock. When a dependency changes intentionally, run all offline graders, regenerate the current manifest with `python -m backend.reliability.evidence_manifest --generate > evidence/comparison-manifest.json`, and review that diff. Do not rewrite historical capture manifests or model outputs.
+
+The initial repaired updater run generated HTTPX, Uvicorn and MCP candidates. Dependency-only edits correctly fail the current inventory digest until a maintainer qualifies and reseals them. MCP and mcp-types require an exact matching version and are grouped; updating one alone is not a valid resolver result. Qualify the pair, regenerate the current inventory, and rerun the offline grades plus integration gates before merge.

@@ -6,6 +6,10 @@ updates:
     exclude-paths:
       - evidence/**
       - docs/reviewer-kit/**
+    # These protocol packages publish an exact matching version contract.
+    groups:
+      mcp-protocol:
+        patterns: [mcp, mcp-types]
     schedule:
       interval: weekly
     open-pull-requests-limit: 3
