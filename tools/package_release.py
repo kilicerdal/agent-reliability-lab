@@ -15,7 +15,14 @@ def git(*args: str) -> bytes:
 def package(reference: str, output: Path) -> tuple[Path, Path, Path]:
     commit = git("rev-parse", "--verify", reference + "^{commit}").decode().strip()
     paths = git("ls-tree", "-r", "--name-only", "-z", commit).decode().split("\0")
-    roots = {"README.md", "LICENSE", "pyproject.toml", "requirements.lock"}
+    roots = {
+        "README.md",
+        "LICENSE",
+        "pyproject.toml",
+        "requirements.lock",
+        "requirements.lock.txt",
+        "requirements.txt",
+    }
     members = {}
     for name in sorted(filter(None, paths)):
         if name in roots or name.startswith(

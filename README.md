@@ -72,11 +72,11 @@ Stop with `docker compose down`. This preserves the database volume and the loca
 
 ### Native development
 
-Tested with Python 3.13, Node 24 and PostgreSQL 17. Dependencies are pinned in `requirements.lock` and `dashboard/package-lock.json`.
+Tested with Python 3.13, Node 24 and PostgreSQL 17. Dependencies are pinned in `requirements.lock.txt` and `dashboard/package-lock.json`.
 
 ```bash
 python3.13 -m venv .venv
-.venv/bin/pip install -r requirements.lock
+.venv/bin/pip install -r requirements.lock.txt
 npm --prefix dashboard ci
 ```
 

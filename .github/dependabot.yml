@@ -11,6 +11,10 @@ updates:
     open-pull-requests-limit: 3
   - package-ecosystem: npm
     directory: /dashboard
+    # Keep the documented Node 24 runtime and its matching declaration API.
+    ignore:
+      - dependency-name: "@types/node"
+        versions: [">=25.0.0"]
     groups:
       react-runtime:
         patterns: [react, react-dom]

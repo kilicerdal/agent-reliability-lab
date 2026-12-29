@@ -1,6 +1,6 @@
 # Reproduce the recorded evidence
 
-Use the published captures and offline graders to recheck the reported counts with zero API credits. Install the Python dependencies from `requirements.lock` and run the commands from the repository root. The commits identify where the recorded evidence entered the repository. Each capture can also record its fixture digest, protocol digest, and returned model identifiers.
+Use the published captures and offline graders to recheck the reported counts with zero API credits. Install the current Python dependencies from `requirements.lock.txt` and run the commands from the repository root. The commits identify where the recorded evidence entered the repository. Each capture can also record its fixture digest, protocol digest, and returned model identifiers.
 
 | Experiment | Frozen inputs and captures | Evidence commit | Expected result |
 | --- | --- | --- | --- |

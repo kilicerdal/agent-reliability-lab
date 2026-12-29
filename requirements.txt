@@ -1,2 +1,2 @@
-# Dependency-updater entry point. Keep the exact, canonical pins in requirements.lock.
--r requirements.lock
+# Dependency-updater entry point; one canonical list of exact pins.
+-r requirements.lock.txt
