@@ -19,7 +19,7 @@ COMMON_GRADERS = (
     RELIABILITY + "blind_intake.py",
     RELIABILITY + "incident_quality.py",
     "backend/lab/contracts.py",
-    "requirements.lock",
+    "requirements.lock.txt",
 )
 
 

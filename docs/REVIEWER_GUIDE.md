@@ -15,7 +15,7 @@ From the repository root, use Python 3.13:
 
 ```sh
 python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install -r requirements.lock.txt
 .venv/bin/python scripts/check-evidence.py
 .venv/bin/python -m backend.reliability.release_audit
 ```
